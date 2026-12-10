@@ -20,14 +20,17 @@ test("sales lead validation covers consent, honeypot, and conditional paths", ()
 test("public lead capture preserves source attribution", () => {
   const form = read("components/sales-lead-form.tsx");
   const action = read("app/contact/actions.ts");
+  const store = read("lib/sales-store.ts");
 
   for (const field of ["sourcePage", "campaign", "utmSource", "utmMedium", "utmCampaign", "referrer"]) {
     assert.match(form, new RegExp(`name="${field}"`));
     assert.match(action, new RegExp(field));
+    assert.match(store, new RegExp(`input\\.${field}`));
   }
 
-  assert.match(action, /SALES_LEAD_WEBHOOK_URL/);
-  assert.match(action, /scoreLead/);
+  assert.match(action, /isSupabaseConfigured/);
+  assert.match(action, /insertSalesLead/);
+  assert.match(store, /scoreLead\(input\)/);
 });
 
 test("admin routes are protected and not indexable", () => {
