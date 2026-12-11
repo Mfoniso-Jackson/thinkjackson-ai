@@ -7,7 +7,7 @@ const compat = new FlatCompat({
 const eslintConfig = [
   ...compat.extends("next/core-web-vitals"),
   {
-    ignores: [".next/**", "node_modules/**", "out/**"]
+    ignores: [".next/**", "node_modules/**", "out/**", "merch-platform/**"]
   }
 ];
 
