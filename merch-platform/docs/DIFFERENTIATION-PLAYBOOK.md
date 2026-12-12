@@ -34,7 +34,33 @@ Why this rather than "AI merch, but easier":
 - UK creators earn mostly from brand deals (£966m in 2025) and want income that doesn't depend
   on advertisers.
 - Redbubble's 2025 fee changes pushed sellers to look elsewhere.
-- Incumbents are built around the seller designing alone, not the community designing together.
+- The large incumbents (Printify, Fourthwall, Teemill) are built around the seller designing
+  alone. Smaller players already run community design, though. See §1a.
+
+## 1a. Prior art: this concept is not new
+
+Checked December 2026. Fan-designed merch already exists in several forms:
+
+| Player | What it does | Overlap |
+| --- | --- | --- |
+| [Threadless](https://en.wikipedia.org/wiki/Threadless) (since 2000) | Community submits designs, votes, winners printed; designer royalties. Moved towards artist shops in 2015; brought design challenges back in 2025 | The original submit, vote and print model |
+| [FanMerch](https://www.fanmerch.app/) | Creator posts a brief, fans submit and rate, creator picks the winner; 75/25 creator/fan split | **Very close:** the creator-specific fan design loop |
+| [PimpMyDrop](https://pimpmydrop.com/) | Communities submit, vote and buy; top designs produced in the next drop; AI allowed | **Very close:** the community drop loop |
+| [Crowd Collabs](https://www.crowdcollabs.com/) | Fans design official artist merch, artists approve, profits are split | Close (music artists) |
+| [Catawampus](https://www.catawampus.io/for-brands) | Fans type a prompt, AI generates in the brand's style, fans compete on a leaderboard | **The AI prompt mechanic,** aimed at brands |
+| [Man City × PUMA AI Creator](https://www.mancity.com/news/club/man-city-launch-fan-vote-for-202627-third-kit-with-puma-ai-creator-63873309) | Fans designed a kit with AI; shortlist of ten, then a public vote | Shows the mechanic works at brand scale |
+
+**What this means:**
+- The concept is **validated** (others run it) but **not novel**, and not defensible on its own.
+- Differentiation has to come from execution:
+  - UK-native operations
+  - print quality guaranteed
+  - better economics and payouts for creators
+  - small-creator and grassroots-community focus
+  - a best-in-class drop experience
+- Before Gate G1, study these players: traction, pricing, reviews, and why creators leave.
+  Interview creators who have tried them. Not verified: their size, UK presence, current terms,
+  and whether they are still active.
 
 ## 2. The drop loop
 
@@ -224,7 +250,7 @@ building:
 | Fans don't take part | Gate G2. Fall back to quality-led or community-group positioning |
 | IP infringement in fan submissions | Content screen, creator shortlist and admin review before publication; notice-and-takedown process; contributor licence terms |
 | Moderation load grows with volume | Automated screening first, then creator curation; human review only on the shortlist |
-| A competitor (for example Fourthwall) adds voting | Move fast in UK niches; the participation history (§3.1) and the quality promise (§3.2) are harder to copy than a feature |
+| Direct competitors already exist (§1a), and a large player (for example Fourthwall) could add voting | Compete on execution in UK niches: the participation history (§3.1), the quality promise (§3.2) and UK operations; learn from competitors' reviews; drop the idea if G1 shows creators are happy with existing tools |
 | Low-cost reprints get expensive | Pipeline quality gates; track reprint rate per version; limit the guarantee to manufacturing and print issues |
 | Legal setup of prizes and promotions | Free voting with no purchase needed; legal review of the terms before the public beta |
 | Creators run one drop and stop | Encore and evergreen catalogue, suggested themes, a planned drop calendar, and Drops Pro pricing that rewards consistency |
