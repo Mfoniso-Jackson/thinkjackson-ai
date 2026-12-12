@@ -25,8 +25,8 @@ const config: Config = {
         steel: "#9fb3c8"
       },
       fontFamily: {
-        sans: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
-        mono: ["JetBrains Mono", "SFMono-Regular", "Menlo", "monospace"]
+        sans: ["var(--font-inter)", "Inter", "ui-sans-serif", "system-ui", "sans-serif"],
+        mono: ["var(--font-jetbrains-mono)", "JetBrains Mono", "SFMono-Regular", "Menlo", "monospace"]
       },
       boxShadow: {
         glow: "0 0 80px rgba(139, 233, 215, 0.13)"

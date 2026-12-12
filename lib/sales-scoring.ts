@@ -26,47 +26,48 @@ function recommendedAction(band: QualificationBand, intent: LeadIntent) {
 export function scoreLead(input: SalesLeadInput): ScoreResult {
   const reasons: string[] = [];
   const missingInformation: string[] = [];
-  let total = 0;
+  // Only some weighted criteria can be observed from a form submission (the
+  // rest, such as warm introductions or contract value, need human judgment).
+  // Score earned points against the observable maximum so band A (75+) is
+  // reachable; otherwise each lead type is capped below 75.
+  let earned = 0;
+  let observable = 0;
+  const award = (weight: number, met: unknown) => {
+    observable += weight;
+    if (met) earned += weight;
+    return Boolean(met);
+  };
 
   if (input.intent === "investor") {
     const weights = scoreWeights.investor;
-    if (input.sectorsOfInterest?.toLowerCase().match(/ai|agent|fintech|web3|market|safety/)) {
-      total += weights.thesisFit;
+    if (award(weights.thesisFit, input.sectorsOfInterest?.toLowerCase().match(/ai|agent|fintech|web3|market|safety/))) {
       reasons.push("Sector interest overlaps the ThinkJackson thesis.");
     } else {
       missingInformation.push("Thesis fit or sectors of interest");
     }
-    if (input.investmentStage) total += weights.stageFit;
-    else missingInformation.push("Investment stage preference");
-    if (input.chequeSize) total += weights.chequeSizeFit;
-    else missingInformation.push("Typical cheque size");
-    if (input.preferredInvolvement) total += weights.strategicValue;
-    else missingInformation.push("Preferred involvement");
+    if (!award(weights.stageFit, input.investmentStage)) missingInformation.push("Investment stage preference");
+    if (!award(weights.chequeSizeFit, input.chequeSize)) missingInformation.push("Typical cheque size");
+    if (!award(weights.strategicValue, input.preferredInvolvement)) missingInformation.push("Preferred involvement");
   } else if (input.intent === "customer" || input.intent === "pilot-partner" || input.intent === "consulting") {
     const weights = scoreWeights.customer;
-    if (input.primaryPainPoint && input.primaryPainPoint.length > 20) {
-      total += weights.problemSeverity;
+    if (award(weights.problemSeverity, input.primaryPainPoint && input.primaryPainPoint.length > 20)) {
       reasons.push("Problem statement has enough specificity for discovery.");
     } else {
       missingInformation.push("Problem severity");
     }
-    if (input.budgetRange) total += weights.budget;
-    else missingInformation.push("Budget range");
-    if (input.role?.toLowerCase().match(/founder|ceo|cto|head|director|manager|partner/)) total += weights.buyingAuthority;
-    else missingInformation.push("Buying authority");
-    if (input.urgency || input.preferredTimeline) total += weights.urgency;
-    else missingInformation.push("Timeline or urgency");
-    if (input.ventureSlug) total += weights.strategicFit;
+    if (!award(weights.budget, input.budgetRange)) missingInformation.push("Budget range");
+    if (!award(weights.buyingAuthority, input.role?.toLowerCase().match(/founder|ceo|cto|head|director|manager|partner/))) missingInformation.push("Buying authority");
+    if (!award(weights.urgency, input.urgency || input.preferredTimeline)) missingInformation.push("Timeline or urgency");
+    award(weights.strategicFit, input.ventureSlug);
   } else {
     const weights = scoreWeights.partner;
-    if (input.organisation) total += weights.credibility;
-    if (input.ventureSlug) total += weights.ecosystemRelevance;
-    if (input.message.length > 80) total += weights.technicalCompatibility;
-    else missingInformation.push("Specific partnership context");
-    if (input.preferredNextStep) total += weights.customerAccess;
-    else missingInformation.push("Preferred next step");
+    award(weights.credibility, input.organisation);
+    award(weights.ecosystemRelevance, input.ventureSlug);
+    if (!award(weights.technicalCompatibility, input.message.length > 80)) missingInformation.push("Specific partnership context");
+    if (!award(weights.customerAccess, input.preferredNextStep)) missingInformation.push("Preferred next step");
   }
 
+  const total = observable > 0 ? Math.round((earned / observable) * 100) : 0;
   const band = bandForScore(total);
 
   return {

@@ -15,7 +15,12 @@ test("quality validator rejects over-budget, generic, non-actionable, and repeat
 
 test("AI provider uses strict structured output and has no fabricated fallback", () => {
   const source = read("lib/ai/mission-provider.ts");
-  assert.match(source, /\/v1\/responses/); assert.match(source, /type: "json_schema"/); assert.match(source, /strict: true/); assert.match(source, /missionSchema\.safeParse/); assert.match(source, /AbortController/); assert.doesNotMatch(source, /fallbackMission|mockMission/);
+  assert.match(source, /from "@\/lib\/ai\/runtime"/); assert.match(source, /jsonSchema: \{ name: "daily_mission", schema \}/); assert.match(source, /additionalProperties: false/); assert.match(source, /missionSchema\.safeParse/); assert.doesNotMatch(source, /fallbackMission|mockMission/);
+  // Strict structured output and request timeouts now live in the shared runtime providers.
+  const openai = read("lib/ai/providers/openai.ts");
+  assert.match(openai, /\/v1\/responses/); assert.match(openai, /type: "json_schema"/); assert.match(openai, /strict: true/); assert.match(openai, /AbortController/);
+  const chat = read("lib/ai/providers/chat-completions-shared.ts");
+  assert.match(chat, /type: "json_schema"/); assert.match(chat, /strict: true/); assert.match(chat, /AbortController/);
 });
 
 test("actions enforce auth, ownership, rate limits, partial regeneration, and validation", () => {
