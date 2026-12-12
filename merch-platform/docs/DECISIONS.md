@@ -52,3 +52,8 @@ Sprint 4 will implement it as a versioned rule. The numbers are needed before la
 
 **Q-04: Brand name.**
 "Merch Studio" is a placeholder in the UI only.
+
+**Q-05: Positioning: fan-designed drops (proposed).**
+Lead with community-designed, time-limited drops, backed by a print-quality guarantee. This
+reshapes Sprints 2–5; see DIFFERENTIATION-PLAYBOOK.md. Validate with gates G1 (interviews) and
+G2 (a manual pilot) before building the Drops features.

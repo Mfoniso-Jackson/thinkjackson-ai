@@ -23,7 +23,7 @@ The product spec is the PRD & Engineering Blueprint v1.0. This folder implements
 | 5 | Admin, reconciliation, notifications | Not started |
 | 6 | Beta and launch | Not started |
 
-Market research: [docs/MARKET-RESEARCH.md](docs/MARKET-RESEARCH.md). See [docs/SPRINT-1-REPORT.md](docs/SPRINT-1-REPORT.md) for what was built, what was verified and
+Market research: [docs/MARKET-RESEARCH.md](docs/MARKET-RESEARCH.md). Differentiation playbook: [docs/DIFFERENTIATION-PLAYBOOK.md](docs/DIFFERENTIATION-PLAYBOOK.md). See [docs/SPRINT-1-REPORT.md](docs/SPRINT-1-REPORT.md) for what was built, what was verified and
 the open decisions.
 
 ## Layout
