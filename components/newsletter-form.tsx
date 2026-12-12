@@ -1,7 +1,8 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect } from "react";
 import { submitNewsletterSignup, type NewsletterSignupState } from "@/app/newsletter/actions";
+import { trackEvent } from "@/lib/analytics";
 
 const initialState: NewsletterSignupState = {
   status: "idle",
@@ -10,6 +11,10 @@ const initialState: NewsletterSignupState = {
 
 export function NewsletterForm({ sourcePage, className }: { sourcePage: string; className?: string }) {
   const [state, formAction, pending] = useActionState(submitNewsletterSignup, initialState);
+
+  useEffect(() => {
+    if (state.status === "success") trackEvent("newsletter_subscribed", { source_page: sourcePage });
+  }, [state.status, sourcePage]);
 
   return (
     <form action={formAction} className={className}>

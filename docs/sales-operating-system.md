@@ -29,7 +29,7 @@ It is designed for founder-led sales across investors, pilot customers, partners
 4. Server-side validation, honeypot, and rate limiting run.
 5. The lead is scored transparently.
 6. The payload is inserted into `public.sales_leads` in Supabase, or fails safely with an email fallback if Supabase isn't configured.
-7. A future CRM store can turn the lead into an opportunity with a next action. Note: `data/sales-dashboard.ts` (the admin pipeline UI) does not read from `sales_leads` yet — leads are captured, but the dashboard itself is still a static placeholder.
+7. A future CRM store can turn the lead into an opportunity with a next action. Note: `/admin/sales/leads` reads captured leads from `sales_leads` through `listSalesLeads` in `lib/sales-store.ts`. The Today queue and the pipeline overview still read the empty placeholder arrays in `data/sales-dashboard.ts`, and opportunities, tasks and proposals are not yet stored.
 
 ## Security Model
 

@@ -27,7 +27,7 @@ Use conservative public wording until these are confirmed.
 ## Investor lead handling
 
 - Set `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` in Vercel before treating the investor form as a production lead pipeline — it now inserts directly into `public.sales_leads`, the same table the general contact form uses.
-- The admin sales dashboard (`/admin/sales/*`) does not read from `sales_leads` yet — leads are captured, but there's no UI to browse them beyond Supabase's own table view.
+- `/admin/sales/leads` lists captured leads from `sales_leads`, but the Today queue and pipeline overview in the admin sales dashboard still show placeholder data, because opportunities, tasks and proposals are not stored yet.
 
 ## Legal and compliance
 

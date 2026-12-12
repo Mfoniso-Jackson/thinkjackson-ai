@@ -18,7 +18,8 @@ export type AnalyticsEvent =
   | "node_viewed"
   | "relationship_clicked"
   | "question_asked"
-  | "submission_completed";
+  | "submission_completed"
+  | "newsletter_subscribed";
 
 export function trackEvent(event: AnalyticsEvent, properties?: Record<string, string>) {
   track(event, properties);

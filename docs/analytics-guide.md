@@ -7,6 +7,7 @@ The site currently uses Vercel Analytics for lightweight page and event tracking
 - Page views through `@vercel/analytics`.
 - Typed client events in `lib/analytics.ts`.
 - Investor lead form intent through `components/investor-lead-form.tsx`.
+- Newsletter signups through `newsletter_subscribed` in `components/newsletter-form.tsx`, with the page the visitor signed up from.
 
 ## Recommended Next Events
 
