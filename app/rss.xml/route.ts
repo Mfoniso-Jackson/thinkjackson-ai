@@ -28,10 +28,11 @@ export function GET() {
     .join("");
 
   const feed = `<?xml version="1.0" encoding="UTF-8" ?>
-    <rss version="2.0">
+    <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
       <channel>
         <title>ThinkJackson Writing</title>
         <link>${siteUrl}/writing</link>
+        <atom:link href="${siteUrl}/rss.xml" rel="self" type="application/rss+xml" />
         <description>Research notes on AI systems, markets, agents, and human coordination by Mfoniso Jackson.</description>
         <language>en</language>
         <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>

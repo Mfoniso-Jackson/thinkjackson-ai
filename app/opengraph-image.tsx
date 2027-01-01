@@ -68,7 +68,7 @@ export default function OpenGraphImage() {
               lineHeight: 1.02
             }}
           >
-            AI systems for markets, agents, and human coordination.
+            Building adaptive intelligence systems.
           </div>
         </div>
 
@@ -81,8 +81,8 @@ export default function OpenGraphImage() {
             maxWidth: 920
           }}
         >
-          Financial engineering, reinforcement learning, autonomous agents, AI safety,
-          Web3 coordination systems, and portfolio intelligence.
+          AI Engineer, Independent Researcher and Founder. Research, engineering
+          and ventures in adaptive intelligence.
         </div>
       </div>
     ),

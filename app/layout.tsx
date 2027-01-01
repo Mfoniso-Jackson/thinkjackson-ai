@@ -12,18 +12,18 @@ const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], display: "swap", vari
 export const metadata: Metadata = {
   metadataBase: new URL("https://thinkjackson.com"),
   title: {
-    default: "Mfoniso Jackson | ThinkJackson",
+    default: "Mfoniso Jackson | AI Engineer, Researcher, Founder",
     template: "%s | ThinkJackson"
   },
   description:
-    "An evolving map of the emergence of intelligence, and a laboratory for discovering what that emergence makes possible. The research and venture platform of Mfoniso Jackson.",
+    "Mfoniso Jackson builds adaptive intelligence systems through research, engineering and entrepreneurship: pre-registered reinforcement learning research, AI agent infrastructure, and ventures including OmniQuantAI.",
   alternates: {
     canonical: "/"
   },
   openGraph: {
-    title: "Mfoniso Jackson | ThinkJackson",
+    title: "Mfoniso Jackson | AI Engineer, Researcher, Founder",
     description:
-      "An evolving map of the emergence of intelligence, and a laboratory for discovering what that emergence makes possible.",
+      "Building adaptive intelligence systems through research, engineering and entrepreneurship.",
     url: "https://thinkjackson.com",
     siteName: "ThinkJackson",
     type: "website",
@@ -32,15 +32,15 @@ export const metadata: Metadata = {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "ThinkJackson - mapping the emergence of intelligence"
+        alt: "Mfoniso Jackson: building adaptive intelligence systems"
       }
     ]
   },
   twitter: {
     card: "summary_large_image",
-    title: "Mfoniso Jackson | ThinkJackson",
+    title: "Mfoniso Jackson | AI Engineer, Researcher, Founder",
     description:
-      "An evolving map of the emergence of intelligence, and a laboratory for discovering what that emergence makes possible.",
+      "Building adaptive intelligence systems through research, engineering and entrepreneurship.",
     images: ["/twitter-image"]
   },
   icons: {
@@ -62,6 +62,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         "@id": "https://thinkjackson.com/#person",
         name: "Mfoniso Jackson",
         url: "https://thinkjackson.com",
+        jobTitle: "AI Engineer, Independent Researcher and Founder",
+        description: "Building adaptive intelligence systems through research, engineering and entrepreneurship.",
         sameAs: [
           "https://www.linkedin.com/in/mfoniso-jackson/",
           "https://x.com/mrjacksonsays",
@@ -85,7 +87,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         name: "ThinkJackson",
         url: "https://thinkjackson.com",
         description:
-          "An evolving map of the emergence of intelligence, and a laboratory for discovering what that emergence makes possible."
+          "The research, engineering and venture portfolio of Mfoniso Jackson.",
+        author: { "@id": "https://thinkjackson.com/#person" }
       }
     ]
   };

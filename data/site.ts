@@ -11,6 +11,11 @@ export const navigation = [
 
 export const socialLinks = [
   {
+    kind: "github",
+    label: "GitHub",
+    href: "https://github.com/Mfoniso-Jackson"
+  },
+  {
     kind: "linkedin",
     label: "LinkedIn",
     href: "https://www.linkedin.com/in/mfoniso-jackson/"
@@ -77,11 +82,66 @@ export const writingQueue = [
   }
 ] as const;
 
+export type ResearchFindingStatus = "supported" | "not-supported" | "supported-with-correction" | "no-effect";
+
+const researchRepositoryUrl = "https://github.com/Mfoniso-Jackson/noncausal-stabilization-rl";
+
 export const flagshipResearch = {
   slug: "computational-superstition",
-  title: "Computational Superstition in Reinforcement Learning",
+  title: "Non-Causal Stabilization in Reinforcement Learning",
   summary:
-    "A research program for studying proxy persistence, non-causal stabilization, and learned rituals in adaptive agents.",
+    "Do reinforcement learning agents keep relying on a cue that predicted reward but never caused it, after the cue stops working? A pre-registered research programme into computational superstition in adaptive agents.",
+  // Every finding below is taken from the public research repository at the
+  // commit recorded here. Update the commit and date whenever the findings
+  // are refreshed from the repository; never state a result it does not hold.
+  evidence: {
+    repositoryUrl: researchRepositoryUrl,
+    reportUrl: `${researchRepositoryUrl}/blob/main/docs/research_report.md`,
+    sourceCommit: "cc815006f3e1b2715e179dbd918c3568ab0b1747",
+    sourceDate: "2026-12-16",
+    status: "Ongoing research. Results below are from completed, pre-registered experiments; open items are listed in the repository.",
+    researchQuestion:
+      "Under function approximation, does an agent's reliance on a predictive-but-non-causal cue persist, beyond what a naive learner shows, after an intervention that invalidates the cue? And does that depend on the agent's representation, the type of intervention, and the structure of the environment?",
+    currentFinding:
+      "The effect is real and replicated across two structurally different environments and several agent architectures, but it depends on representation rather than being universal. Tabular agents cannot show it at all, a structural property of tabular temporal-difference learning. Linear and neural function-approximation agents do show it, graded by model capacity and by how directly the cue is encoded.",
+    findings: [
+      {
+        id: "H1",
+        hypothesis: "Predictive but non-causal cues produce measurable behavioural dependence.",
+        status: "supported" as ResearchFindingStatus,
+        detail: "Supported under linear function approximation (p < 0.0001, Cohen's d 8 to 24). Absent under tabular representation."
+      },
+      {
+        id: "H2",
+        hypothesis: "Cue validity, or uncertainty, changes how strongly the dependence persists.",
+        status: "not-supported" as ResearchFindingStatus,
+        detail: "No dose-response relationship survived multiple-comparison correction. A graded relationship with model capacity and cue accessibility was found instead (see H4)."
+      },
+      {
+        id: "H3",
+        hypothesis: "An active correction (reversing the cue) produces faster adaptation than a passive one (decorrelating it).",
+        status: "supported-with-correction" as ResearchFindingStatus,
+        detail: "Supported for linear agents (p < 0.001 after correction) and replicated in a second, structurally different environment for linear and neural agents. An extension to three more representations in the original environment did not survive correction, reported as a dated correction."
+      },
+      {
+        id: "H4",
+        hypothesis: "Different representations and algorithms show different patterns.",
+        status: "supported" as ResearchFindingStatus,
+        detail: "Effect size falls monotonically with model capacity (Cohen's d 1.85 to 0.23 across network widths 8 to 128) and with reduced access to the cue. PPO behaves differently for a mechanistic reason: its measured dependence collapses as its policy converges, and after two corrections and a top-up to 30 seeds it shows no persistence effect distinguishable from noise."
+      }
+    ],
+    methods: [
+      "Design, metrics and success criteria committed to the repository before each experiment is run.",
+      "Naive controls, to separate an agent's own history from how slowly any agent adapts.",
+      "A floor control with a cue of zero validity, to rule out the comparison itself creating a gap.",
+      "Replication in a second, structurally different environment that requires multi-step navigation.",
+      "15 to 30 seeds per condition, with Cohen's d reported beside every p-value.",
+      "Holm-Bonferroni correction within each experiment's pre-registered comparison family.",
+      "Corrections are added as dated addenda. Earlier results are never edited away."
+    ],
+    scope:
+      "The claim is scoped to the environments tested. It does not establish the same behaviour in large language models or physical agents. What is meant to transfer is the evaluation discipline: pre-registration, controls, replication and stated correction."
+  },
   sections: [
     {
       heading: "Core claim",
@@ -98,10 +158,10 @@ export const flagshipResearch = {
       ]
     },
     {
-      heading: "Experimental agenda",
+      heading: "How it is tested",
       paragraphs: [
-        "The research path is to construct environments where causal features and reward-adjacent proxy features can be controlled separately. Agents can then be tested across phases: proxy introduction, reward association, proxy removal, and post-shift adaptation.",
-        "The key measurements are persistence, extinction, substitution, and recovery. The goal is not merely to watch performance fall, but to understand which rituals survive and how intervention changes the trajectory."
+        "The environments separate a causal feature from a reward-adjacent cue. A hidden state is never observed; a cue correlates with it at a set validity; one action pays off only when the hidden state is present. Mid-training, the cue is either decorrelated or reversed, and everything else stays the same. A second environment embeds the same mechanism in multi-step grid navigation.",
+        "The primary measurement is proxy dependence: how much more often the agent takes the rewarded action when the cue is present than when it is absent. Persistence is then compared with a naive agent that never learned the cue, so the result reflects the agent's history rather than how slowly any agent adapts."
       ]
     },
     {
