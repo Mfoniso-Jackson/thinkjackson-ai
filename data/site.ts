@@ -96,8 +96,8 @@ export const flagshipResearch = {
   // are refreshed from the repository; never state a result it does not hold.
   evidence: {
     repositoryUrl: researchRepositoryUrl,
-    reportUrl: `${researchRepositoryUrl}/blob/main/docs/research_report.md`,
     sourceCommit: "cc815006f3e1b2715e179dbd918c3568ab0b1747",
+    reportUrl: `${researchRepositoryUrl}/blob/cc815006f3e1b2715e179dbd918c3568ab0b1747/docs/research_report.md`,
     sourceDate: "2026-12-16",
     status: "Ongoing research. Results below are from completed, pre-registered experiments; open items are listed in the repository.",
     researchQuestion:

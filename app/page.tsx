@@ -16,9 +16,9 @@ import { flagshipResearch } from "@/data/site";
 import { writingPosts } from "@/lib/writing";
 
 export const metadata: Metadata = {
-  title: "Mapping the Emergence of Intelligence",
+  title: { absolute: "Mfoniso Jackson | AI Engineer, Researcher, Founder" },
   description:
-    "ThinkJackson is an evolving map of the emergence of intelligence, and a laboratory for discovering what that emergence makes possible.",
+    "Mfoniso Jackson builds adaptive intelligence systems through research, engineering and entrepreneurship: pre-registered reinforcement learning research, AI agent infrastructure, and ventures including OmniQuantAI.",
   alternates: {
     canonical: "/"
   }
