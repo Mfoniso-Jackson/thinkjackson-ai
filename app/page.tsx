@@ -13,6 +13,7 @@ import { flagshipVenture, founderProfile, publicVentures } from "@/data/ventures
 import { territories } from "@/data/territories";
 import { podcast } from "@/data/podcast";
 import { flagshipResearch } from "@/data/site";
+import { engineeringStatusLabel, engineeringSystems } from "@/data/engineering";
 import { writingPosts } from "@/lib/writing";
 
 export const metadata: Metadata = {
@@ -26,6 +27,7 @@ export const metadata: Metadata = {
 
 export default function Home() {
   const featuredVentures = publicVentures.filter((venture) => venture.featured);
+  const productionSystems = engineeringSystems.filter((system) => system.status === "in-production").slice(0, 3);
 
   return (
     <>
@@ -79,6 +81,37 @@ export default function Home() {
                 </Link>
               </Reveal>
             ))}
+          </div>
+        </Container>
+      </section>
+
+      <section className="border-b border-line py-20">
+        <Container>
+          <SectionHeading eyebrow="Engineering" title="Systems that run in production, with the code public.">
+            <p>
+              The research needs infrastructure, so I build it: an AI runtime that routes across five providers under
+              hard cost limits, agents that propose research but never publish without review, and the knowledge graph
+              behind this site.
+            </p>
+          </SectionHeading>
+          <div className="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+            {productionSystems.map((system, index) => (
+              <Reveal key={system.slug} delay={index * 0.04}>
+                <Link
+                  href={`/engineering#${system.slug}`}
+                  className="block h-full rounded-lg border border-line bg-white/[0.035] p-6 transition hover:border-signal/35 active:border-signal/50"
+                >
+                  <p className="font-mono text-xs uppercase tracking-[0.22em] text-signal">{engineeringStatusLabel[system.status]}</p>
+                  <h3 className="mt-3 text-lg font-semibold text-white">{system.name}</h3>
+                  <p className="mt-3 text-sm leading-6 text-steel">{system.summary}</p>
+                </Link>
+              </Reveal>
+            ))}
+          </div>
+          <div className="mt-8">
+            <Link href="/engineering" className="text-sm font-semibold text-signal hover:text-white active:text-white">
+              All engineering work, with design decisions and code →
+            </Link>
           </div>
         </Container>
       </section>

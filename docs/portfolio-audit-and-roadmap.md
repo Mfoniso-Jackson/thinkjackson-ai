@@ -20,8 +20,8 @@ Audit of the site against the portfolio brief (AI Engineer, Independent Research
 | SEO | Sitemap listed `/rss.xml` as a page, missed `/entities`, `/discoveries`, `/ask`, `/submit` and dynamic entity and discovery pages, and stamped every page as changed on every build | Done in this pass |
 | SEO | Essays had no Article structured data or article Open Graph type; RSS had no self link | Done in this pass |
 | Profiles | GitHub was in structured data but not shown to visitors | Done in this pass |
-| Navigation | Nav is Ideas, Research, People, Podcast, Ventures, Writing, Investor Brief, Contact; the brief asks for Engineering and Publications sections and a filterable project index | Next |
-| Engineering | No engineering section. Trans-Intelligence, the AI runtime and the agent pipeline are real, working systems in this repo but are not presented as engineering work | Next |
+| Navigation | Nav was Ideas, Research, People, Podcast, Ventures, Writing, Investor Brief, Contact. Now Research, Engineering, Ventures, Ideas, Writing, About, Contact; People and Podcast stay in the footer and mobile menu | Done |
+| Engineering | No engineering section existed. `/engineering` now presents five systems from the code, each linked to its files, with a test that fails if a linked file is removed | Done |
 | Case studies | Venture pages have most fields, but no consistent 11-part case-study layout and no completed / ongoing / proposed labels per claim | Next |
 | Publishing | MDX has no maths or code-highlighting plugins | Later |
 | Theme | Dark only; the brief asks for light as well. Every colour is a hard-coded dark token, so this is a full styling pass | Later, founder decision |
@@ -33,7 +33,7 @@ Audit of the site against the portfolio brief (AI Engineer, Independent Research
 Prioritised by visibility, credibility, commercial value, complexity and time.
 
 1. **Identity and research evidence** (done): positioning, flagship findings from the repository, SEO fixes, GitHub profile.
-2. **Engineering section and navigation:** an `/engineering` page for Trans-Intelligence, the AI runtime and the agent pipeline, described from the code in this repo. Then restructure the nav to Research, Engineering, Ventures, Writing, About, Contact.
+2. **Engineering section and navigation** (done): `/engineering` with the AI runtime, discovery pipeline, knowledge graph, Ask ThinkJackson and the RL experiment framework; an engineering section on the homepage; new primary navigation.
 3. **Case-study template:** one component with the brief's 11 sections, applied first to OmniQuantAI (the focus venture) and the flagship research, with a status label on every section.
 4. **Project index with filters:** one page listing research, engineering, ventures and experiments, filterable by type and status.
 5. **Publishing engine:** add maths (remark-math, rehype-katex) and code highlighting to MDX; a 90-day calendar is in the Content playbook.

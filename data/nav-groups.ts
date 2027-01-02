@@ -5,6 +5,7 @@ export const navGroups = [
       { label: "Ideas", href: "/ideas" },
       { label: "Map", href: "/map" },
       { label: "Research", href: "/research" },
+      { label: "Engineering", href: "/engineering" },
       { label: "Observatory", href: "/observatory" },
       { label: "Discoveries", href: "/discoveries" },
       { label: "Questions", href: "/questions" },

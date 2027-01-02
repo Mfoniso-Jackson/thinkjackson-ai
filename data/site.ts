@@ -1,11 +1,14 @@
+// Primary navigation follows the portfolio's pillars. Everything else
+// (People, Podcast, the map's sub-pages) stays reachable from the footer and
+// the mobile menu via data/nav-groups.ts. The Investor Brief is the header's
+// call-to-action button, so it is not repeated here.
 export const navigation = [
-  { label: "Ideas", href: "/ideas" },
   { label: "Research", href: "/research" },
-  { label: "People", href: "/people" },
-  { label: "Podcast", href: "/podcast" },
+  { label: "Engineering", href: "/engineering" },
   { label: "Ventures", href: "/projects" },
+  { label: "Ideas", href: "/ideas" },
   { label: "Writing", href: "/writing" },
-  { label: "Investor Brief", href: "/investors" },
+  { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" }
 ] as const;
 
