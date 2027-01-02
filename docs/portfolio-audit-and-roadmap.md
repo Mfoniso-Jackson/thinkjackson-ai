@@ -37,7 +37,8 @@ Prioritised by visibility, credibility, commercial value, complexity and time.
 3. **Case-study template** (OmniQuantAI and MassifX done): `data/case-studies.ts` and `/projects/[slug]/case-study`. Add other ventures by adding an entry checked against their repository.
 4. **Project index with filters** (done): `/projects` lists research, engineering and products from the same data as their own pages, filterable by type and stage, with shareable filter links. Experiments are covered by the research entry rather than listed one by one.
 5. **Publishing engine** (done): maths (KaTeX), code highlighting (Shiki) and tables in MDX, documented in `docs/content-publishing-guide.md`. A 90-day calendar is in the Content playbook.
-6. **Light theme:** only after the founder confirms it, since it touches every component.
+6. **About page** (done): rebuilt around the positioning, with research, engineering and venture evidence, working principles, verified background only, six contact routes and ProfilePage structured data. An internal note that had been showing publicly on /about and the homepage was removed.
+7. **Light theme:** only after the founder confirms it, since it touches every component.
 
 ## Rules kept in this pass
 

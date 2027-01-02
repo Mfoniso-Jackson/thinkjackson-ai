@@ -8,7 +8,7 @@ export const leadIntentLabels: Record<LeadIntent, string> = {
   "strategic-partner": "Strategic partner",
   "grant-provider": "Grant provider",
   "research-collaborator": "Research collaborator",
-  media: "Media",
+  media: "Media or speaking",
   consulting: "Consulting enquiry",
   general: "General enquiry"
 };

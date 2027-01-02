@@ -455,24 +455,30 @@ export const investorOverview = {
 
 export const founderProfile = {
   name: "Mfoniso Jackson",
-  headline: "AI engineer and venture builder working across markets, agents, risk, and economic coordination.",
+  roles: ["AI Engineer", "Independent Researcher", "Founder"],
+  positioning: "Building adaptive intelligence systems through research, engineering and entrepreneurship.",
+  headline: "AI engineer, independent researcher and founder, building adaptive intelligence systems.",
   bio:
-    "Mfoniso Jackson builds AI-native systems that connect financial engineering, autonomous agents, reinforcement-learning research, Web3 coordination, portfolio intelligence, and operational data graphs.",
+    "Mfoniso Jackson researches how learning agents behave when the world changes under them, builds the AI infrastructure to test those questions, and turns what holds up into products. His work spans reinforcement learning, autonomous agents, financial engineering and market infrastructure.",
   domains: [
-    "Financial engineering",
     "Reinforcement learning",
     "Autonomous agents",
-    "AI safety",
-    "Portfolio intelligence",
-    "Web3 coordination systems",
-    "Adaptive decision systems"
+    "AI infrastructure",
+    "Financial engineering",
+    "Market and risk systems",
+    "AI safety and evaluation",
+    "Web3 coordination systems"
   ],
+  // Rendered publicly on /about and the homepage. Only facts the founder has
+  // confirmed belong here.
   verifiedFacts: [
     "Computer Hardware and Software Engineering degree from Coventry University.",
     "Third place at BrumHack 2017.",
-    "Experience at web3names.ai requires founder wording confirmation before public detail is expanded.",
-    "Public repositories now exist for GratiFi, MassifX, OmniQuantAI, DomusGraph, LiquidationGuard, and Computational Superstition RL."
+    "Public repositories for GratiFi, MassifX, OmniQuantAI, DomusGraph, LiquidationGuard and the Computational Superstition RL research."
   ],
+  // Not rendered. Items waiting for the founder's confirmation before they
+  // can be stated publicly (see docs/founder-input-required.md).
+  pendingConfirmation: ["Experience at web3names.ai: role, dates and wording to be confirmed."],
   thesis:
-    "The founder advantage is the ability to move between research, system architecture, product development, market design, and execution without treating those as separate worlds."
+    "The advantage is moving between research, system architecture, product and market design without treating them as separate worlds: the research sets the questions, the engineering tests them, and the ventures find out what survives contact with customers."
 } as const;

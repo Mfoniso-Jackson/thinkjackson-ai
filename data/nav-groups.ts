@@ -22,7 +22,7 @@ export const navGroups = [
   {
     heading: "Company",
     links: [
-      { label: "Founder", href: "/about" },
+      { label: "About", href: "/about" },
       { label: "Investor Brief", href: "/investors" },
       { label: "Evidence", href: "/evidence" },
       { label: "Timeline", href: "/timeline" },
