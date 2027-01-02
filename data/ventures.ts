@@ -117,7 +117,7 @@ export const ventures = [
     slug: "massifx",
     name: "MassifX",
     category: "Quantitative trading infrastructure",
-    tagline: "AI-native infrastructure for strategy research, risk review, backtesting, and paper execution.",
+    tagline: "Quant infrastructure for strategy research, independent risk approval, backtesting and paper trading.",
     problem:
       "Crypto trading intelligence often jumps from dashboards and notebooks to unsafe automation without a disciplined boundary between decisioning, risk approval, and execution.",
     solution:

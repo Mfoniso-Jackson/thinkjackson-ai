@@ -108,7 +108,7 @@ function ItemEditor({ item }: { item: ContentQueueItem }) {
           {pending ? "Saving…" : "Save"}
         </button>
         {saved === "saved" ? <span className="text-sm text-volt">Saved.</span> : null}
-        {saved === "error" ? <span className="text-sm text-red-400">{error}</span> : null}
+        {saved === "error" ? <span className="text-sm text-danger">{error}</span> : null}
       </div>
     </div>
   );
@@ -169,7 +169,7 @@ function AddItemForm({ onAdded }: { onAdded: (item: ContentQueueItem) => void })
           {pending ? "Adding…" : "Add"}
         </button>
       </div>
-      {error ? <p className="mt-2 text-sm text-red-400">{error}</p> : null}
+      {error ? <p className="mt-2 text-sm text-danger">{error}</p> : null}
     </div>
   );
 }

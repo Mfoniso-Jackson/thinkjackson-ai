@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import type { ForceGraphMethods, ForceGraphProps, LinkObject, NodeObject } from "react-force-graph-2d";
 import type { GraphLink, GraphNode } from "@/lib/graph/map-data";
+import { type ThemeColors, useThemeColors } from "@/lib/theme-colors";
 
 type FGNode = NodeObject<GraphNode>;
 type FGLink = LinkObject<GraphNode, GraphLink>;
@@ -21,15 +22,10 @@ const ForceGraph2D = dynamic(() => import("react-force-graph-2d"), { ssr: false 
   props: ForceGraphProps<FGNode, FGLink> & { ref?: React.MutableRefObject<FGMethods | undefined> }
 ) => React.ReactElement;
 
-const SIGNAL = "#8be9d7";
-const VOLT = "#d7f171";
-const STEEL = "#9fb3c8";
-const LINE_COLOR = "rgba(191, 219, 254, 0.18)";
-
-function colorForType(type: GraphNode["type"]): string {
-  if (type === "territory") return SIGNAL;
-  if (type === "question" || type === "prediction") return VOLT;
-  return STEEL;
+function colorForType(type: GraphNode["type"], colors: ThemeColors): string {
+  if (type === "territory") return colors.signal;
+  if (type === "question" || type === "prediction") return colors.volt;
+  return colors.steel;
 }
 
 function radiusForType(type: GraphNode["type"]): number {
@@ -59,6 +55,7 @@ export function TransIntelligenceMapCanvas({ nodes, links }: { nodes: GraphNode[
    * the stable nodes/links arrays avoids that.
    */
   const graphData = useMemo(() => ({ nodes, links }), [nodes, links]);
+  const colors = useThemeColors();
 
   useEffect(() => {
     const container = containerRef.current;
@@ -84,14 +81,14 @@ export function TransIntelligenceMapCanvas({ nodes, links }: { nodes: GraphNode[
         graphData={graphData}
         nodeId="id"
         nodeLabel="title"
-        linkColor={() => LINE_COLOR}
+        linkColor={() => colors.line}
         linkWidth={1}
         backgroundColor="rgba(0,0,0,0)"
         cooldownTicks={120}
         onEngineStop={() => graphRef.current?.zoomToFit(400, 60)}
         nodeCanvasObject={(node, ctx, globalScale) => {
           if (node.x === undefined || node.y === undefined) return;
-          const color = colorForType(node.type);
+          const color = colorForType(node.type, colors);
           const radius = radiusForType(node.type);
 
           ctx.beginPath();
@@ -109,7 +106,7 @@ export function TransIntelligenceMapCanvas({ nodes, links }: { nodes: GraphNode[
             ctx.font = `600 ${fontSize}px Inter, sans-serif`;
             ctx.textAlign = "center";
             ctx.textBaseline = "top";
-            ctx.fillStyle = "#ffffff";
+            ctx.fillStyle = colors.fg;
             ctx.fillText(node.title, node.x, node.y + radius + 3, 180);
           }
         }}

@@ -18,7 +18,7 @@ export const people = [
     name: "Mfoniso Jackson",
     role: "Founder, ThinkJackson",
     summary:
-      "Builds AI-native systems that connect financial engineering, autonomous agents, reinforcement-learning research, Web3 coordination, and adaptive decision infrastructure.",
+      "Builds adaptive intelligence systems through research, engineering and entrepreneurship, across reinforcement learning, autonomous agents, financial engineering and market infrastructure.",
     believes: [
       "Intelligence is moving from individual humans toward systems distributed across humans, machines, agents, networks, markets, and institutions.",
       "An agent that looks competent can still be anchored to a ritual that stopped being causally useful. That's a safety problem, not just a performance problem.",

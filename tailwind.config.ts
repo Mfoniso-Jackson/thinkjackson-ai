@@ -15,21 +15,26 @@ const config: Config = {
         // replacement for the existing xl/2xl usage across the site.
         wide: "1440px"
       },
+      // Colours are CSS variables (RGB channels) so the same classes work in
+      // both themes; values live in app/globals.css. "white" is the
+      // foreground colour: text-white is the heading colour in either theme.
       colors: {
-        ink: "#05070b",
-        graphite: "#0a0f18",
-        panel: "#0f1722",
-        line: "rgba(191, 219, 254, 0.13)",
-        signal: "#8be9d7",
-        volt: "#d7f171",
-        steel: "#9fb3c8"
+        white: "rgb(var(--fg) / <alpha-value>)",
+        ink: "rgb(var(--ink) / <alpha-value>)",
+        graphite: "rgb(var(--graphite) / <alpha-value>)",
+        panel: "rgb(var(--panel) / <alpha-value>)",
+        line: "var(--line)",
+        signal: "rgb(var(--signal) / <alpha-value>)",
+        volt: "rgb(var(--volt) / <alpha-value>)",
+        steel: "rgb(var(--steel) / <alpha-value>)",
+        danger: "rgb(var(--danger) / <alpha-value>)"
       },
       fontFamily: {
         sans: ["var(--font-inter)", "Inter", "ui-sans-serif", "system-ui", "sans-serif"],
         mono: ["var(--font-jetbrains-mono)", "JetBrains Mono", "SFMono-Regular", "Menlo", "monospace"]
       },
       boxShadow: {
-        glow: "0 0 80px rgba(139, 233, 215, 0.13)"
+        glow: "0 0 80px rgb(var(--signal) / 0.13)"
       }
     }
   },

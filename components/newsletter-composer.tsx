@@ -99,11 +99,11 @@ export function NewsletterComposer({ subscriberCount }: { subscriberCount: numbe
       </div>
 
       {result ? (
-        <p className={`text-sm ${result.ok ? "text-volt" : "text-red-400"}`}>{result.message}</p>
+        <p className={`text-sm ${result.ok ? "text-volt" : "text-danger"}`}>{result.message}</p>
       ) : null}
 
       {showPreview ? (
-        <div className="rounded-lg border border-line bg-white p-6 text-black">
+        <div className="rounded-lg border border-line bg-[#ffffff] p-6 text-[#000000]">
           <p className="mb-4 border-b border-black/10 pb-3 text-xs uppercase tracking-wide text-black/50">Subject: {subject || "(no subject)"}</p>
           <div dangerouslySetInnerHTML={{ __html: html || "<p><em>(empty)</em></p>" }} />
         </div>

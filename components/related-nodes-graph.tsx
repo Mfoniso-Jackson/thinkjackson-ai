@@ -4,7 +4,6 @@ import { relationTypeLabels } from "@/lib/graph/types";
 import type { NodeRef } from "@/lib/graph/types";
 
 const NODE_WIDTH = 152;
-const LINE_COLOR = "rgba(191, 219, 254, 0.22)";
 
 /**
  * The large-desktop presentation of the same relation data RelatedNodes
@@ -46,7 +45,7 @@ export async function RelatedNodesGraph({ nodeRef, centerLabel }: { nodeRef: Nod
             y1={center}
             x2={item.x}
             y2={item.y}
-            stroke={LINE_COLOR}
+            className="stroke-steel/40"
             strokeWidth={1}
           />
         ))}

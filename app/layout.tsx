@@ -53,6 +53,8 @@ export const metadata: Metadata = {
   }
 };
 
+const themeScript = `try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
+
 export default function RootLayout({ children }: { children: ReactNode }) {
   const structuredData = {
     "@context": "https://schema.org",
@@ -94,7 +96,12 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   };
 
   return (
-    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
+    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
+      <head>
+        {/* Applies a saved theme choice before first paint. With none saved,
+            CSS follows the system setting. */}
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="font-sans antialiased">
         <div className="pointer-events-none fixed inset-0 grid-mask opacity-70" />
         <div className="relative z-10 flex min-h-screen flex-col">

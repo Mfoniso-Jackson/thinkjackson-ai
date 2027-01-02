@@ -21,7 +21,9 @@ test("fenced code blocks are highlighted with a language label", async () => {
   assert.match(out, /data-rehype-pretty-code-figure/);
   assert.match(out, /data-language/);
   assert.match(out, /agent\.py/);
-  assert.match(out, /color:/); // Shiki colours as inline styles, no client-side highlighter
+  // Shiki colours as inline styles (no client-side highlighter), one per theme.
+  assert.match(out, /--shiki-dark/);
+  assert.match(out, /--shiki-light/);
 });
 
 test("GitHub-style tables compile to table elements", async () => {
