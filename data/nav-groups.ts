@@ -13,7 +13,7 @@ export const navGroups = [
       { label: "Entities", href: "/entities" },
       { label: "People", href: "/people" },
       { label: "Podcast", href: "/podcast" },
-      { label: "Ventures", href: "/projects" },
+      { label: "Projects", href: "/projects" },
       { label: "Writing", href: "/writing" },
       { label: "Ask ThinkJackson", href: "/ask" },
       { label: "Submit to the Map", href: "/submit" }

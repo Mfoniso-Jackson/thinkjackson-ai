@@ -5,7 +5,7 @@
 export const navigation = [
   { label: "Research", href: "/research" },
   { label: "Engineering", href: "/engineering" },
-  { label: "Ventures", href: "/projects" },
+  { label: "Projects", href: "/projects" },
   { label: "Ideas", href: "/ideas" },
   { label: "Writing", href: "/writing" },
   { label: "About", href: "/about" },

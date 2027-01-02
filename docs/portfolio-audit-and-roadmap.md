@@ -35,7 +35,7 @@ Prioritised by visibility, credibility, commercial value, complexity and time.
 1. **Identity and research evidence** (done): positioning, flagship findings from the repository, SEO fixes, GitHub profile.
 2. **Engineering section and navigation** (done): `/engineering` with the AI runtime, discovery pipeline, knowledge graph, Ask ThinkJackson and the RL experiment framework; an engineering section on the homepage; new primary navigation.
 3. **Case-study template** (OmniQuantAI done): `data/case-studies.ts` and `/projects/[slug]/case-study`. Add other ventures by adding an entry checked against their repository.
-4. **Project index with filters:** one page listing research, engineering, ventures and experiments, filterable by type and status.
+4. **Project index with filters** (done): `/projects` lists research, engineering and products from the same data as their own pages, filterable by type and stage, with shareable filter links. Experiments are covered by the research entry rather than listed one by one.
 5. **Publishing engine:** add maths (remark-math, rehype-katex) and code highlighting to MDX; a 90-day calendar is in the Content playbook.
 6. **Light theme:** only after the founder confirms it, since it touches every component.
 

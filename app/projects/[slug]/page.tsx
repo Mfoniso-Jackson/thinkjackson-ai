@@ -67,7 +67,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
         <Container>
           <Reveal>
             <Link href="/projects" className="font-mono text-xs uppercase tracking-[0.24em] text-signal hover:text-white active:text-white">
-              Ventures
+              Projects
             </Link>
             <div className="mt-8 max-w-5xl">
               <div className="flex flex-wrap gap-2">
