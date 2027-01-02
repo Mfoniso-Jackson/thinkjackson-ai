@@ -47,7 +47,7 @@ export function resolveNode(ref: NodeRef): ResolvedNode | undefined {
       };
     }
     case "venture": {
-      const found = publicVentures.find((v) => v.slug === ref.slug);
+      const found = publicVentures.find((v) => v.slug === ref.slug || v.formerSlugs?.includes(ref.slug));
       if (!found) return undefined;
       return {
         ref,

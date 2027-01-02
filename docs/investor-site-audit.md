@@ -18,7 +18,7 @@
 ## Missing evidence
 
 - No verified revenue, pilots, customers, grants, investors, funding rounds, performance metrics, or backtest results are available in the site repository.
-- SentinIQ has supplied positioning but no public repository or demo evidence yet.
+- Signet (formerly SentinIQ) has a private repository; its case study describes the product without code links, and demos are on request.
 - Exact fundraising amounts, incorporation status, and financing structure require founder confirmation before public display.
 - Public demo URLs, screenshots, and architecture diagrams are still needed for several ventures.
 

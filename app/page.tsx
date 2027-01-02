@@ -11,14 +11,15 @@ import { ReferrerAwareHeroCtas } from "@/components/referrer-aware-hero-ctas";
 import { ReturningVisitorNote } from "@/components/returning-visitor-note";
 import { flagshipVenture, founderProfile, publicVentures } from "@/data/ventures";
 import { territories } from "@/data/territories";
-import { transIntelligence } from "@/data/ideas";
 import { podcast } from "@/data/podcast";
+import { flagshipResearch } from "@/data/site";
+import { engineeringStatusLabel, engineeringSystems } from "@/data/engineering";
 import { writingPosts } from "@/lib/writing";
 
 export const metadata: Metadata = {
-  title: "Mapping the Emergence of Intelligence",
+  title: { absolute: "Mfoniso Jackson | AI Engineer, Researcher, Founder" },
   description:
-    "ThinkJackson is an evolving map of the emergence of intelligence, and a laboratory for discovering what that emergence makes possible.",
+    "Mfoniso Jackson builds adaptive intelligence systems through research, engineering and entrepreneurship: pre-registered reinforcement learning research, AI agent infrastructure, and ventures including OmniQuantAI.",
   alternates: {
     canonical: "/"
   }
@@ -26,6 +27,7 @@ export const metadata: Metadata = {
 
 export default function Home() {
   const featuredVentures = publicVentures.filter((venture) => venture.featured);
+  const productionSystems = engineeringSystems.filter((system) => system.status === "in-production").slice(0, 3);
 
   return (
     <>
@@ -35,20 +37,25 @@ export default function Home() {
             <ReturningVisitorNote />
             <Reveal>
               <p className="font-mono text-sm uppercase tracking-[0.3em] text-signal">
-                ThinkJackson · Intelligence Observatory
+                Mfoniso Jackson · AI Engineer · Independent Researcher · Founder
               </p>
               <h1 className="mt-6 text-balance text-5xl font-semibold tracking-tight text-white sm:text-6xl lg:text-7xl">
-                An evolving map of the emergence of intelligence.
+                Building adaptive intelligence systems through research, engineering and entrepreneurship.
               </h1>
               <p className="mt-7 max-w-4xl text-lg leading-8 text-steel sm:text-xl">
-                {transIntelligence.definition} ThinkJackson investigates that transition through research, essays,
-                a podcast, and ventures built as live experiments inside the thesis, not as a separate startup
-                portfolio.
+                I research difficult problems in artificial intelligence, engineer the agents and infrastructure
+                to test them, and turn what holds up into products. ThinkJackson is where that work is published,
+                with the evidence behind it.
               </p>
               <ReferrerAwareHeroCtas />
-              <Link href="/ideas/trans-intelligence" className="mt-5 inline-flex text-sm font-semibold text-signal hover:text-white active:text-white">
-                Read the Trans-Intelligence thesis
-              </Link>
+              <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold">
+                <Link href={`/research/${flagshipResearch.slug}`} className="text-signal hover:text-white active:text-white">
+                  Flagship research: {flagshipResearch.title}
+                </Link>
+                <Link href="/ideas/trans-intelligence" className="text-signal hover:text-white active:text-white">
+                  Read the Trans-Intelligence thesis
+                </Link>
+              </div>
             </Reveal>
           </div>
         </Container>
@@ -74,6 +81,37 @@ export default function Home() {
                 </Link>
               </Reveal>
             ))}
+          </div>
+        </Container>
+      </section>
+
+      <section className="border-b border-line py-20">
+        <Container>
+          <SectionHeading eyebrow="Engineering" title="Systems that run in production, with the code public.">
+            <p>
+              The research needs infrastructure, so I build it: an AI runtime that routes across five providers under
+              hard cost limits, agents that propose research but never publish without review, and the knowledge graph
+              behind this site.
+            </p>
+          </SectionHeading>
+          <div className="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+            {productionSystems.map((system, index) => (
+              <Reveal key={system.slug} delay={index * 0.04}>
+                <Link
+                  href={`/engineering#${system.slug}`}
+                  className="block h-full rounded-lg border border-line bg-white/[0.035] p-6 transition hover:border-signal/35 active:border-signal/50"
+                >
+                  <p className="font-mono text-xs uppercase tracking-[0.22em] text-signal">{engineeringStatusLabel[system.status]}</p>
+                  <h3 className="mt-3 text-lg font-semibold text-white">{system.name}</h3>
+                  <p className="mt-3 text-sm leading-6 text-steel">{system.summary}</p>
+                </Link>
+              </Reveal>
+            ))}
+          </div>
+          <div className="mt-8">
+            <Link href="/engineering" className="text-sm font-semibold text-signal hover:text-white active:text-white">
+              All engineering work, with design decisions and code →
+            </Link>
           </div>
         </Container>
       </section>

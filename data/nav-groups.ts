@@ -5,6 +5,7 @@ export const navGroups = [
       { label: "Ideas", href: "/ideas" },
       { label: "Map", href: "/map" },
       { label: "Research", href: "/research" },
+      { label: "Engineering", href: "/engineering" },
       { label: "Observatory", href: "/observatory" },
       { label: "Discoveries", href: "/discoveries" },
       { label: "Questions", href: "/questions" },
@@ -12,7 +13,7 @@ export const navGroups = [
       { label: "Entities", href: "/entities" },
       { label: "People", href: "/people" },
       { label: "Podcast", href: "/podcast" },
-      { label: "Ventures", href: "/projects" },
+      { label: "Projects", href: "/projects" },
       { label: "Writing", href: "/writing" },
       { label: "Ask ThinkJackson", href: "/ask" },
       { label: "Submit to the Map", href: "/submit" }
@@ -21,7 +22,7 @@ export const navGroups = [
   {
     heading: "Company",
     links: [
-      { label: "Founder", href: "/about" },
+      { label: "About", href: "/about" },
       { label: "Investor Brief", href: "/investors" },
       { label: "Evidence", href: "/evidence" },
       { label: "Timeline", href: "/timeline" },

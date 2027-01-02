@@ -10,6 +10,7 @@ import { SalesCtaGroup } from "@/components/sales-cta";
 import { RelatedNodes } from "@/components/related-nodes";
 import { RelatedNodesGraph } from "@/components/related-nodes-graph";
 import { SessionTrail } from "@/components/session-trail";
+import { getCaseStudy } from "@/data/case-studies";
 import { capitalObjectiveLabels, publicVentures } from "@/data/ventures";
 import { secondDegreeRefs } from "@/lib/graph/registry";
 import { resolveNode } from "@/lib/graph/resolve";
@@ -33,7 +34,9 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
 
   return {
     title: venture.name,
-    description: venture.tagline,
+    description: venture.formerNames?.length
+      ? `${venture.tagline} Formerly ${venture.formerNames.join(", ")}.`
+      : venture.tagline,
     alternates: {
       canonical: `/projects/${venture.slug}`
     },
@@ -57,6 +60,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
     .map((ref) => resolveNode(ref))
     .filter((node) => node !== undefined);
   const evidence = verifiedEvidence(venture);
+  const caseStudy = getCaseStudy(venture.slug);
 
   return (
     <>
@@ -65,7 +69,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
         <Container>
           <Reveal>
             <Link href="/projects" className="font-mono text-xs uppercase tracking-[0.24em] text-signal hover:text-white active:text-white">
-              Ventures
+              Projects
             </Link>
             <div className="mt-8 max-w-5xl">
               <div className="flex flex-wrap gap-2">
@@ -78,12 +82,20 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
               <h1 className="mt-5 text-balance text-5xl font-semibold tracking-tight text-white sm:text-6xl">
                 {venture.name}
               </h1>
+              {venture.formerNames?.length ? (
+                <p className="mt-3 font-mono text-xs uppercase tracking-[0.22em] text-steel">Formerly {venture.formerNames.join(", ")}</p>
+              ) : null}
               <p className="mt-5 max-w-4xl text-2xl font-semibold leading-9 text-signal">{venture.tagline}</p>
               <p className="mt-6 max-w-4xl text-lg leading-8 text-steel">{venture.investmentThesis}</p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <Button href={`/contact?intent=investor&venture=${venture.slug}&sourcePage=/projects/${venture.slug}&campaign=${venture.slug}-hero-materials`}>
                   Request materials
                 </Button>
+                {caseStudy ? (
+                  <Button href={`/projects/${venture.slug}/case-study`} variant="secondary">
+                    Read the case study
+                  </Button>
+                ) : null}
                 <Button href={`/projects/${venture.slug}/deck`} variant="secondary">
                   View pitch deck
                 </Button>

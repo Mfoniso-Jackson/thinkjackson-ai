@@ -4,6 +4,55 @@
 
 :root {
   color-scheme: dark;
+  --fg: 255 255 255;
+  --body: 231 238 247;
+  --ink: 5 7 11;
+  --ink-mid: 7 16 26;
+  --graphite: 10 15 24;
+  --panel: 15 23 34;
+  --line: rgba(191, 219, 254, 0.13);
+  --signal: 139 233 215;
+  --volt: 215 241 113;
+  --steel: 159 179 200;
+  --tint: 0.12;
+  --danger: 248 113 113;
+}
+
+/* Light theme: chosen explicitly, or by the system when no choice is saved.
+   The two blocks must stay identical. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --fg: 11 18 32;
+  --body: 30 41 59;
+  --ink: 247 249 251;
+  --ink-mid: 238 243 247;
+  --graphite: 237 241 245;
+  --panel: 228 234 240;
+  --line: rgba(15, 23, 42, 0.12);
+  --signal: 13 116 110;
+  --volt: 77 124 15;
+  --steel: 71 85 105;
+  --tint: 0.07;
+  --danger: 185 28 28;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    color-scheme: light;
+    --fg: 11 18 32;
+    --body: 30 41 59;
+    --ink: 247 249 251;
+    --ink-mid: 238 243 247;
+    --graphite: 237 241 245;
+    --panel: 228 234 240;
+    --line: rgba(15, 23, 42, 0.12);
+    --signal: 13 116 110;
+    --volt: 77 124 15;
+    --steel: 71 85 105;
+    --tint: 0.07;
+    --danger: 185 28 28;
+  --danger: 185 28 28;
+  }
 }
 
 * {
@@ -17,21 +66,21 @@ html {
 body {
   min-height: 100vh;
   background:
-    radial-gradient(circle at 14% 8%, rgba(139, 233, 215, 0.12), transparent 32rem),
-    radial-gradient(circle at 82% 18%, rgba(215, 241, 113, 0.08), transparent 28rem),
-    linear-gradient(180deg, #05070b 0%, #07101a 48%, #05070b 100%);
-  color: #e7eef7;
+    radial-gradient(circle at 14% 8%, rgb(var(--signal) / var(--tint)), transparent 32rem),
+    radial-gradient(circle at 82% 18%, rgb(var(--volt) / calc(var(--tint) * 0.66)), transparent 28rem),
+    linear-gradient(180deg, rgb(var(--ink)) 0%, rgb(var(--ink-mid)) 48%, rgb(var(--ink)) 100%);
+  color: rgb(var(--body));
 }
 
 ::selection {
-  background: rgba(139, 233, 215, 0.28);
-  color: #ffffff;
+  background: rgb(var(--signal) / 0.28);
+  color: rgb(var(--fg));
 }
 
 .grid-mask {
   background-image:
-    linear-gradient(rgba(159, 179, 200, 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(159, 179, 200, 0.06) 1px, transparent 1px);
+    linear-gradient(rgb(var(--steel) / 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--steel) / 0.08) 1px, transparent 1px);
   background-size: 48px 48px;
   mask-image: linear-gradient(to bottom, black, transparent 78%);
 }
@@ -62,4 +111,61 @@ body {
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Highlighted code blocks (rehype-pretty-code). Each token has --shiki-dark
+   and --shiki-light colours; the theme decides which one is shown. */
+[data-rehype-pretty-code-figure] code span {
+  color: var(--shiki-dark);
+}
+:root[data-theme="light"] [data-rehype-pretty-code-figure] code span {
+  color: var(--shiki-light);
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) [data-rehype-pretty-code-figure] code span {
+    color: var(--shiki-light);
+  }
+}
+[data-rehype-pretty-code-figure] {
+  margin: 2rem 0;
+}
+[data-rehype-pretty-code-figure] pre {
+  margin: 0;
+}
+[data-rehype-pretty-code-figure] code {
+  display: grid;
+  background: transparent;
+}
+[data-rehype-pretty-code-figure] [data-line] {
+  padding: 0 0.25rem;
+}
+[data-rehype-pretty-code-figure] [data-highlighted-line] {
+  background: rgb(var(--signal) / 0.08);
+  box-shadow: inset 2px 0 0 rgb(var(--signal));
+}
+[data-rehype-pretty-code-title] {
+  border: 1px solid var(--line);
+  border-bottom: 0;
+  border-radius: 0.5rem 0.5rem 0 0;
+  padding: 0.5rem 1.25rem;
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 0.75rem;
+  color: rgb(var(--steel));
+}
+[data-rehype-pretty-code-title] + pre {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+/* KaTeX maths: display equations scroll sideways on narrow screens instead
+   of overflowing the page. */
+.katex-display {
+  margin: 2rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0;
+  color: rgb(var(--fg));
+}
+.katex {
+  font-size: 1.08em;
 }

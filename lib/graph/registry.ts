@@ -33,7 +33,7 @@ const authoredRelations: RelationRecord[] = [
   { from: person("mfoniso-jackson"), type: "founded", to: venture("gratifi") },
   { from: person("mfoniso-jackson"), type: "founded", to: venture("domusgraph-homegraph") },
   { from: person("mfoniso-jackson"), type: "founded", to: venture("computational-superstition-rl") },
-  { from: person("mfoniso-jackson"), type: "founded", to: venture("sentiniq") },
+  { from: person("mfoniso-jackson"), type: "founded", to: venture("signet") },
   { from: person("mfoniso-jackson"), type: "founded", to: venture("liquidationguard") },
 
   // Essay -> Idea
@@ -63,7 +63,7 @@ const authoredRelations: RelationRecord[] = [
   { from: venture("gratifi"), type: "applies", to: idea("agent-trust") },
   { from: venture("domusgraph-homegraph"), type: "applies", to: idea("adaptive-decision-systems") },
   { from: venture("liquidationguard"), type: "applies", to: idea("autonomous-trading-agents") },
-  { from: venture("sentiniq"), type: "applies", to: idea("adaptive-decision-systems") },
+  { from: venture("signet"), type: "applies", to: idea("adaptive-decision-systems") },
 
   // Idea -> Idea
   { from: idea("computational-superstition"), type: "related-to", to: idea("non-causal-stabilization") },

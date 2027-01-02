@@ -14,8 +14,8 @@ export function Footer() {
         <div>
           <p className="font-mono text-xs uppercase tracking-[0.28em] text-signal">ThinkJackson</p>
           <p className="mt-3 max-w-xl text-sm leading-6 text-steel">
-            An evolving map of the emergence of intelligence, and a laboratory for discovering what that emergence
-            makes possible. Research, ideas, and ventures by Mfoniso Jackson.
+            Building adaptive intelligence systems through research, engineering and entrepreneurship. The research,
+            engineering and ventures of Mfoniso Jackson.
           </p>
           <p className="mt-4 max-w-xl text-xs leading-5 text-steel/80">
             Informational only. Nothing on this site is financial advice, investment advice,

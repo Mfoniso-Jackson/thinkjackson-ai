@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import "katex/dist/katex.min.css";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Container } from "@/components/container";
@@ -28,6 +29,15 @@ export async function generateMetadata({ params }: WritingPageProps): Promise<Me
     description: post.excerpt,
     alternates: {
       canonical: `/writing/${post.slug}`
+    },
+    openGraph: {
+      type: "article",
+      title: post.title,
+      description: post.excerpt,
+      url: `/writing/${post.slug}`,
+      publishedTime: post.date,
+      authors: ["Mfoniso Jackson"],
+      tags: [...post.tags]
     }
   };
 }
@@ -42,6 +52,18 @@ export default async function WritingDetailPage({ params }: WritingPageProps) {
 
   const relatedPosts = getRelatedWritingPosts(post.slug);
   const PostContent = post.Component;
+  const articleData = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.excerpt,
+    datePublished: post.date,
+    keywords: post.tags.join(", "),
+    url: `https://thinkjackson.com/writing/${post.slug}`,
+    mainEntityOfPage: `https://thinkjackson.com/writing/${post.slug}`,
+    author: { "@id": "https://thinkjackson.com/#person" },
+    publisher: { "@id": "https://thinkjackson.com/#person" }
+  };
 
   return (
     <>
@@ -123,6 +145,7 @@ export default async function WritingDetailPage({ params }: WritingPageProps) {
         </Container>
       </article>
       <CTASection />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleData) }} />
     </>
   );
 }

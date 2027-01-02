@@ -148,7 +148,7 @@ export const timelineEvents = [
     title: "Public venture briefs consolidated",
     category: "production",
     description:
-      "OmniQuantAI, MassifX, GratiFi, DomusGraph, LiquidationGuard, SentinIQ, and Computational Superstition RL were represented in a shared venture data model.",
+      "OmniQuantAI, MassifX, GratiFi, DomusGraph, LiquidationGuard, SentinIQ (now Signet), and Computational Superstition RL were represented in a shared venture data model.",
     href: "/projects"
   },
   {

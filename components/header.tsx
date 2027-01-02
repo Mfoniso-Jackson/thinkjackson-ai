@@ -1,3 +1,4 @@
+import { ThemeToggle } from "@/components/theme-toggle";
 import Link from "next/link";
 import { Container } from "@/components/container";
 import { SocialIcon } from "@/components/social-icons";
@@ -26,7 +27,7 @@ export function Header() {
               <span className="text-signal">Jackson</span>
             </span>
             <span className="mt-1 hidden font-mono text-[10px] uppercase tracking-[0.22em] text-steel/80 lg:block">
-              intelligence observatory
+              Mfoniso Jackson
             </span>
           </span>
         </Link>
@@ -41,12 +42,15 @@ export function Header() {
             </Link>
           ))}
         </nav>
+        <div className="flex items-center gap-2">
+        <ThemeToggle />
         <Link
           href="/investors"
           className="hidden rounded-md bg-signal px-3.5 py-2 text-sm font-semibold text-ink transition hover:bg-white focus:outline-none focus:ring-2 focus:ring-signal lg:inline-flex"
         >
           Investor Brief
         </Link>
+        </div>
       </Container>
       <details className="group border-t border-line lg:hidden">
         <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between px-5 text-sm font-medium text-white marker:content-none [&::-webkit-details-marker]:hidden">

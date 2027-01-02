@@ -12,7 +12,7 @@ import { verifiedEvidence } from "@/lib/venture-validation";
 export const metadata: Metadata = {
   title: "Investor Brief",
   description:
-    "Investor-facing overview of Mfoniso Jackson's AI-native venture portfolio across financial intelligence, quant infrastructure, recognition, property intelligence, and agent safety.",
+    "Investor-facing overview of Mfoniso Jackson's AI venture portfolio across financial intelligence, quant infrastructure, recognition, property intelligence, and agent safety.",
   alternates: {
     canonical: "/investors"
   },

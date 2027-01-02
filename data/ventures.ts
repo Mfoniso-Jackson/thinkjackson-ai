@@ -117,7 +117,7 @@ export const ventures = [
     slug: "massifx",
     name: "MassifX",
     category: "Quantitative trading infrastructure",
-    tagline: "AI-native infrastructure for strategy research, risk review, backtesting, and paper execution.",
+    tagline: "Quant infrastructure for strategy research, independent risk approval, backtesting and paper trading.",
     problem:
       "Crypto trading intelligence often jumps from dashboards and notebooks to unsafe automation without a disciplined boundary between decisioning, risk approval, and execution.",
     solution:
@@ -270,20 +270,22 @@ export const ventures = [
     public: true
   },
   {
-    slug: "sentiniq",
-    name: "SentinIQ",
+    slug: "signet",
+    formerSlugs: ["sentiniq"],
+    name: "Signet",
+    formerNames: ["SentinIQ"],
     category: "Retail security operations",
-    tagline: "AI-assisted incident capture and reporting infrastructure for retail security teams.",
+    tagline: "Police-ready incident reporting for retail security, sold through security companies, with a person confirming every report.",
     problem:
       "Retail incident reporting is often slow, inconsistent, and disconnected from the evidence and operational context needed for follow-up.",
     solution:
       "Incident capture, evidence organisation, workflow automation, and reporting infrastructure for operational teams.",
-    targetCustomer: "Retail security teams, operations managers, and loss-prevention teams.",
+    targetCustomer: "Security companies guarding retail sites, and the store managers and officers who use it.",
     currentAlternative: "Manual incident forms, scattered CCTV notes, chat threads, and disconnected reporting tools.",
     investmentThesis:
       "A structured incident-intelligence system that reduces reporting friction and turns fragmented security events into operational data.",
-    stage: "prototype",
-    statusLabel: "In development",
+    stage: "mvp",
+    statusLabel: "Pilot-ready MVP",
     businessModel: ["Operational SaaS", "Pilot deployments", "Security workflow integrations"],
     differentiation: [
       "Incident data model rather than free-text-only reporting.",
@@ -292,16 +294,16 @@ export const ventures = [
     ],
     marketEntry: "Focused discovery with retail operators and security teams before broad product claims.",
     defensibility: ["Incident intelligence schema", "Operational workflow design", "Domain-specific automation"],
-    milestones: ["Founder-supplied concept in current venture portfolio brief."],
+    milestones: ["Renamed from SentinIQ to Signet in November 2026.", "Demo-ready MVP: guided interview, AI-drafted neutral reports, PDF export and police report preparation."],
     evidence: [],
     capitalObjectives: ["pilot-partners", "strategic-partners"],
     currentAsk: "Retail/security design partners for discovery and pilot shaping.",
     useOfFunds: ["Customer discovery", "Product engineering", "Security review"],
-    nextMilestone: "Founder input required: public repo, demo, or architecture artifact.",
+    nextMilestone: "Pilots with security companies, measured on report time and conversion to paid.",
     risks: [
-      "Needs verified product artifact before stronger public claims.",
+      "The code is private, so public claims rest on the case study and on demos given on request.",
       "Security data handling requires careful privacy and access-control design.",
-      "AI vision claims should remain scoped until evidence exists."
+      "The product deliberately has no AI vision or facial recognition; any future change there would need evidence and a privacy review first."
     ],
     founderAdvantage:
       "Applies structured data, workflow automation, and incident intelligence to a high-friction operational domain.",
@@ -455,24 +457,30 @@ export const investorOverview = {
 
 export const founderProfile = {
   name: "Mfoniso Jackson",
-  headline: "AI engineer and venture builder working across markets, agents, risk, and economic coordination.",
+  roles: ["AI Engineer", "Independent Researcher", "Founder"],
+  positioning: "Building adaptive intelligence systems through research, engineering and entrepreneurship.",
+  headline: "AI engineer, independent researcher and founder, building adaptive intelligence systems.",
   bio:
-    "Mfoniso Jackson builds AI-native systems that connect financial engineering, autonomous agents, reinforcement-learning research, Web3 coordination, portfolio intelligence, and operational data graphs.",
+    "Mfoniso Jackson researches how learning agents behave when the world changes under them, builds the AI infrastructure to test those questions, and turns what holds up into products. His work spans reinforcement learning, autonomous agents, financial engineering and market infrastructure.",
   domains: [
-    "Financial engineering",
     "Reinforcement learning",
     "Autonomous agents",
-    "AI safety",
-    "Portfolio intelligence",
-    "Web3 coordination systems",
-    "Adaptive decision systems"
+    "AI infrastructure",
+    "Financial engineering",
+    "Market and risk systems",
+    "AI safety and evaluation",
+    "Web3 coordination systems"
   ],
+  // Rendered publicly on /about and the homepage. Only facts the founder has
+  // confirmed belong here.
   verifiedFacts: [
     "Computer Hardware and Software Engineering degree from Coventry University.",
     "Third place at BrumHack 2017.",
-    "Experience at web3names.ai requires founder wording confirmation before public detail is expanded.",
-    "Public repositories now exist for GratiFi, MassifX, OmniQuantAI, DomusGraph, LiquidationGuard, and Computational Superstition RL."
+    "Public repositories for GratiFi, MassifX, OmniQuantAI, DomusGraph, LiquidationGuard and the Computational Superstition RL research."
   ],
+  // Not rendered. Items waiting for the founder's confirmation before they
+  // can be stated publicly (see docs/founder-input-required.md).
+  pendingConfirmation: ["Experience at web3names.ai: role, dates and wording to be confirmed."],
   thesis:
-    "The founder advantage is the ability to move between research, system architecture, product development, market design, and execution without treating those as separate worlds."
+    "The advantage is moving between research, system architecture, product and market design without treating them as separate worlds: the research sets the questions, the engineering tests them, and the ventures find out what survives contact with customers."
 } as const;

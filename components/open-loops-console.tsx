@@ -101,7 +101,7 @@ function LoopEditor({ loop }: { loop: Loop }) {
           {pending ? "Saving…" : "Save"}
         </button>
         {saved === "saved" ? <span className="text-sm text-volt">Saved.</span> : null}
-        {saved === "error" ? <span className="text-sm text-red-400">{error}</span> : null}
+        {saved === "error" ? <span className="text-sm text-danger">{error}</span> : null}
       </div>
     </div>
   );

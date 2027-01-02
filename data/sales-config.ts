@@ -8,7 +8,7 @@ export const leadIntentLabels: Record<LeadIntent, string> = {
   "strategic-partner": "Strategic partner",
   "grant-provider": "Grant provider",
   "research-collaborator": "Research collaborator",
-  media: "Media",
+  media: "Media or speaking",
   consulting: "Consulting enquiry",
   general: "General enquiry"
 };
@@ -39,10 +39,10 @@ export const strategicHierarchy = {
   activeCommercialVentures: ["omniquantai", "massifx", "gratifi", "domusgraph-homegraph"],
   researchProgrammes: ["computational-superstition-rl"],
   pausedVentures: [] as string[],
-  seekingPilots: ["massifx", "gratifi", "domusgraph-homegraph", "sentiniq"],
+  seekingPilots: ["massifx", "gratifi", "domusgraph-homegraph", "signet"],
   seekingInvestment: ["omniquantai", "massifx"],
   seekingGrants: ["omniquantai", "gratifi", "computational-superstition-rl"],
-  seekingStrategicPartners: ["omniquantai", "massifx", "gratifi", "domusgraph-homegraph", "sentiniq"]
+  seekingStrategicPartners: ["omniquantai", "massifx", "gratifi", "domusgraph-homegraph", "signet"]
 } as const;
 
 export const ventureCtas: Record<string, { label: string; intent: LeadIntent; campaign: string }[]> = {
@@ -66,10 +66,10 @@ export const ventureCtas: Record<string, { label: string; intent: LeadIntent; ca
     { label: "Discuss a Property Management Pilot", intent: "customer", campaign: "domusgraph-pm-pilot-cta" },
     { label: "Explore PropTech Investment", intent: "investor", campaign: "domusgraph-investor-cta" }
   ],
-  sentiniq: [
-    { label: "Request a Retail Security Pilot", intent: "pilot-partner", campaign: "sentiniq-security-pilot-cta" },
-    { label: "Discuss Operational Integration", intent: "customer", campaign: "sentiniq-integration-cta" },
-    { label: "Explore Strategic Partnership", intent: "strategic-partner", campaign: "sentiniq-partnership-cta" }
+  signet: [
+    { label: "Request a Retail Security Pilot", intent: "pilot-partner", campaign: "signet-security-pilot-cta" },
+    { label: "Discuss Operational Integration", intent: "customer", campaign: "signet-integration-cta" },
+    { label: "Explore Strategic Partnership", intent: "strategic-partner", campaign: "signet-partnership-cta" }
   ],
   liquidationguard: [
     { label: "Request Product Access", intent: "customer", campaign: "liquidationguard-access-cta" },
