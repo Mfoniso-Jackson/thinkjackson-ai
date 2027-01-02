@@ -152,9 +152,14 @@ export const caseStudies: readonly CaseStudy[] = [
     demonstration: {
       status: "ongoing",
       paragraphs: [
-        "The live market runtime is not hosted yet: it needs a Docker-capable host running CoralOS beside the API. Until then, the public proof run and the demo runbook are the ways to see it work."
+        "The public site is live. The full market runtime needs a Docker-capable host running CoralOS beside the API, and the repository records it as not yet hosted, so the site falls back to a recorded proof round. The proof release and the demo runbook show the complete lifecycle."
       ],
       links: [
+        {
+          label: "omniquantai.com",
+          href: "https://omniquantai.com",
+          note: "The public product site. When the live runtime is unavailable it opens in proof mode, with a recorded devnet market round and Solana Explorer links."
+        },
         {
           label: "Public proof run, 16 July 2026",
           href: `${omniRepo}/releases/tag/proof-2026-07-16`
