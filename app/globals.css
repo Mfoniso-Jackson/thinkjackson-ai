@@ -63,3 +63,49 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Highlighted code blocks (rehype-pretty-code). Colours come from the Shiki
+   theme as inline styles; these rules handle layout only. */
+[data-rehype-pretty-code-figure] {
+  margin: 2rem 0;
+}
+[data-rehype-pretty-code-figure] pre {
+  margin: 0;
+}
+[data-rehype-pretty-code-figure] code {
+  display: grid;
+  background: transparent;
+}
+[data-rehype-pretty-code-figure] [data-line] {
+  padding: 0 0.25rem;
+}
+[data-rehype-pretty-code-figure] [data-highlighted-line] {
+  background: rgba(139, 233, 215, 0.08);
+  box-shadow: inset 2px 0 0 #8be9d7;
+}
+[data-rehype-pretty-code-title] {
+  border: 1px solid rgba(191, 219, 254, 0.13);
+  border-bottom: 0;
+  border-radius: 0.5rem 0.5rem 0 0;
+  padding: 0.5rem 1.25rem;
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 0.75rem;
+  color: #9fb3c8;
+}
+[data-rehype-pretty-code-title] + pre {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+/* KaTeX maths: display equations scroll sideways on narrow screens instead
+   of overflowing the page. */
+.katex-display {
+  margin: 2rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0;
+  color: #ffffff;
+}
+.katex {
+  font-size: 1.08em;
+}
