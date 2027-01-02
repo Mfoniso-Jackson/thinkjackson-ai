@@ -270,20 +270,22 @@ export const ventures = [
     public: true
   },
   {
-    slug: "sentiniq",
-    name: "SentinIQ",
+    slug: "signet",
+    formerSlugs: ["sentiniq"],
+    name: "Signet",
+    formerNames: ["SentinIQ"],
     category: "Retail security operations",
-    tagline: "AI-assisted incident capture and reporting infrastructure for retail security teams.",
+    tagline: "Police-ready incident reporting for retail security, sold through security companies, with a person confirming every report.",
     problem:
       "Retail incident reporting is often slow, inconsistent, and disconnected from the evidence and operational context needed for follow-up.",
     solution:
       "Incident capture, evidence organisation, workflow automation, and reporting infrastructure for operational teams.",
-    targetCustomer: "Retail security teams, operations managers, and loss-prevention teams.",
+    targetCustomer: "Security companies guarding retail sites, and the store managers and officers who use it.",
     currentAlternative: "Manual incident forms, scattered CCTV notes, chat threads, and disconnected reporting tools.",
     investmentThesis:
       "A structured incident-intelligence system that reduces reporting friction and turns fragmented security events into operational data.",
-    stage: "prototype",
-    statusLabel: "In development",
+    stage: "mvp",
+    statusLabel: "Pilot-ready MVP",
     businessModel: ["Operational SaaS", "Pilot deployments", "Security workflow integrations"],
     differentiation: [
       "Incident data model rather than free-text-only reporting.",
@@ -292,16 +294,16 @@ export const ventures = [
     ],
     marketEntry: "Focused discovery with retail operators and security teams before broad product claims.",
     defensibility: ["Incident intelligence schema", "Operational workflow design", "Domain-specific automation"],
-    milestones: ["Founder-supplied concept in current venture portfolio brief."],
+    milestones: ["Renamed from SentinIQ to Signet in November 2026.", "Demo-ready MVP: guided interview, AI-drafted neutral reports, PDF export and police report preparation."],
     evidence: [],
     capitalObjectives: ["pilot-partners", "strategic-partners"],
     currentAsk: "Retail/security design partners for discovery and pilot shaping.",
     useOfFunds: ["Customer discovery", "Product engineering", "Security review"],
-    nextMilestone: "Founder input required: public repo, demo, or architecture artifact.",
+    nextMilestone: "Pilots with security companies, measured on report time and conversion to paid.",
     risks: [
-      "Needs verified product artifact before stronger public claims.",
+      "The code is private, so public claims rest on the case study and on demos given on request.",
       "Security data handling requires careful privacy and access-control design.",
-      "AI vision claims should remain scoped until evidence exists."
+      "The product deliberately has no AI vision or facial recognition; any future change there would need evidence and a privacy review first."
     ],
     founderAdvantage:
       "Applies structured data, workflow automation, and incident intelligence to a high-friction operational domain.",

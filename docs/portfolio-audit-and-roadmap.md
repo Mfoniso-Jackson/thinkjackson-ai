@@ -22,7 +22,7 @@ Audit of the site against the portfolio brief (AI Engineer, Independent Research
 | Profiles | GitHub was in structured data but not shown to visitors | Done in this pass |
 | Navigation | Nav was Ideas, Research, People, Podcast, Ventures, Writing, Investor Brief, Contact. Now Research, Engineering, Ventures, Ideas, Writing, About, Contact; People and Podcast stay in the footer and mobile menu | Done |
 | Engineering | No engineering section existed. `/engineering` now presents five systems from the code, each linked to its files, with a test that fails if a linked file is removed | Done |
-| Case studies | A reusable 11-section template now renders at `/projects/[slug]/case-study`, each section labelled completed, ongoing or proposed. All six product ventures are done; SentinIQ (now Signet) is written from its private repository with no code links | Done |
+| Case studies | A reusable 11-section template now renders at `/projects/[slug]/case-study`, each section labelled completed, ongoing or proposed. All six product ventures are done; Signet (formerly SentinIQ) is written from its private repository with no code links | Done |
 | Publishing | MDX now supports LaTeX maths, highlighted code and tables, all rendered at build time | Done |
 | Theme | Dark only; the brief asks for light as well. Every colour is a hard-coded dark token, so this is a full styling pass | Later, founder decision |
 | Profiles | No Google Scholar, ORCID, arXiv or YouTube links exist. They are not added until real accounts are confirmed | Blocked on founder |

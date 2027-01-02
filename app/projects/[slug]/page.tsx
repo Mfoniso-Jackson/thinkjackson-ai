@@ -34,7 +34,9 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
 
   return {
     title: venture.name,
-    description: venture.tagline,
+    description: venture.formerNames?.length
+      ? `${venture.tagline} Formerly ${venture.formerNames.join(", ")}.`
+      : venture.tagline,
     alternates: {
       canonical: `/projects/${venture.slug}`
     },
@@ -80,6 +82,9 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
               <h1 className="mt-5 text-balance text-5xl font-semibold tracking-tight text-white sm:text-6xl">
                 {venture.name}
               </h1>
+              {venture.formerNames?.length ? (
+                <p className="mt-3 font-mono text-xs uppercase tracking-[0.22em] text-steel">Formerly {venture.formerNames.join(", ")}</p>
+              ) : null}
               <p className="mt-5 max-w-4xl text-2xl font-semibold leading-9 text-signal">{venture.tagline}</p>
               <p className="mt-6 max-w-4xl text-lg leading-8 text-steel">{venture.investmentThesis}</p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">

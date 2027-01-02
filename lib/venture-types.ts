@@ -27,6 +27,10 @@ export type EvidenceItem = {
 
 export type Venture = {
   slug: string;
+  /** Earlier slugs, so stored references and old links still resolve. */
+  formerSlugs?: readonly string[];
+  /** Earlier public names, shown as "formerly ...". */
+  formerNames?: readonly string[];
   name: string;
   category: string;
   tagline: string;

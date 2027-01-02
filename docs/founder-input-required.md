@@ -12,7 +12,7 @@ Use conservative public wording until these are confirmed.
 
 ## Evidence
 
-- Provide public demo URLs for OmniQuantAI, MassifX, GratiFi, DomusGraph, LiquidationGuard, and SentinIQ where available.
+- Provide public demo URLs for OmniQuantAI, MassifX, GratiFi, DomusGraph, LiquidationGuard, and Signet (formerly SentinIQ) where available.
 - Provide screenshots or architecture diagrams that are safe to publish.
 - Provide any verified pilot, customer, user, grant, revenue, or deployment evidence that can be publicly cited.
 - Provide any safe public founder profile PDF if one should be downloadable.

@@ -45,3 +45,13 @@ test("private case studies link to no code", () => {
     assert.ok(hrefs.every((href) => !href.includes("github.com")), study.ventureSlug);
   }
 });
+
+test("renamed ventures redirect their former URLs", () => {
+  const config = readFileSync(new URL("../next.config.ts", import.meta.url), "utf8");
+  for (const [, former] of venturesSource.matchAll(/formerSlugs: \[([^\]]*)\]/g)) {
+    for (const [, slug] of former.matchAll(/"([^"]+)"/g)) {
+      assert.ok(config.includes(`source: "/projects/${slug}"`), slug);
+      assert.ok(config.includes(`source: "/projects/${slug}/:path*"`), slug);
+    }
+  }
+});

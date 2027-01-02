@@ -85,8 +85,8 @@ const lgFile = (path: string) => `${lgRepo}/blob/${lgCommit}/${path}`;
 
 export const caseStudies: readonly CaseStudy[] = [
   {
-    ventureSlug: "sentiniq",
-    title: "SentinIQ, now Signet: police-ready incident reports for retail security, with a person confirming every word",
+    ventureSlug: "signet",
+    title: "Signet: police-ready incident reports for retail security, with a person confirming every word",
     summary:
       "A mobile and web app that takes a security officer from incident to a neutral, police-ready report in minutes. AI drafts from the officer's own answers; nothing reaches the police or a client until a person has confirmed it.",
     source: { commit: "51076b6b349522aa8f7abf41629431c87b8b89de", date: "2026-12-14" },
@@ -169,7 +169,7 @@ export const caseStudies: readonly CaseStudy[] = [
         "There is no public demo. A guided demo with seeded incidents and demo accounts for an officer, a store manager and an admin is available on request."
       ],
       links: [
-        { label: "Request a demo", href: "/contact?intent=pilot-partner&sourcePage=/projects/sentiniq/case-study&campaign=sentiniq-demo", note: "For security companies and retailers interested in a pilot." }
+        { label: "Request a demo", href: "/contact?intent=pilot-partner&sourcePage=/projects/signet/case-study&campaign=signet-demo", note: "For security companies and retailers interested in a pilot." }
       ]
     },
     roadmap: {
