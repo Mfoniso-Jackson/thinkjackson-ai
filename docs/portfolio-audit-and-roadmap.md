@@ -22,7 +22,7 @@ Audit of the site against the portfolio brief (AI Engineer, Independent Research
 | Profiles | GitHub was in structured data but not shown to visitors | Done in this pass |
 | Navigation | Nav was Ideas, Research, People, Podcast, Ventures, Writing, Investor Brief, Contact. Now Research, Engineering, Ventures, Ideas, Writing, About, Contact; People and Podcast stay in the footer and mobile menu | Done |
 | Engineering | No engineering section existed. `/engineering` now presents five systems from the code, each linked to its files, with a test that fails if a linked file is removed | Done |
-| Case studies | A reusable 11-section template now renders at `/projects/[slug]/case-study`, each section labelled completed, ongoing or proposed. OmniQuantAI is done; other ventures follow | Partly done |
+| Case studies | A reusable 11-section template now renders at `/projects/[slug]/case-study`, each section labelled completed, ongoing or proposed. OmniQuantAI and MassifX are done; other ventures follow | Partly done |
 | Publishing | MDX now supports LaTeX maths, highlighted code and tables, all rendered at build time | Done |
 | Theme | Dark only; the brief asks for light as well. Every colour is a hard-coded dark token, so this is a full styling pass | Later, founder decision |
 | Profiles | No Google Scholar, ORCID, arXiv or YouTube links exist. They are not added until real accounts are confirmed | Blocked on founder |
@@ -34,7 +34,7 @@ Prioritised by visibility, credibility, commercial value, complexity and time.
 
 1. **Identity and research evidence** (done): positioning, flagship findings from the repository, SEO fixes, GitHub profile.
 2. **Engineering section and navigation** (done): `/engineering` with the AI runtime, discovery pipeline, knowledge graph, Ask ThinkJackson and the RL experiment framework; an engineering section on the homepage; new primary navigation.
-3. **Case-study template** (OmniQuantAI done): `data/case-studies.ts` and `/projects/[slug]/case-study`. Add other ventures by adding an entry checked against their repository.
+3. **Case-study template** (OmniQuantAI and MassifX done): `data/case-studies.ts` and `/projects/[slug]/case-study`. Add other ventures by adding an entry checked against their repository.
 4. **Project index with filters** (done): `/projects` lists research, engineering and products from the same data as their own pages, filterable by type and stage, with shareable filter links. Experiments are covered by the research entry rather than listed one by one.
 5. **Publishing engine** (done): maths (KaTeX), code highlighting (Shiki) and tables in MDX, documented in `docs/content-publishing-guide.md`. A 90-day calendar is in the Content playbook.
 6. **Light theme:** only after the founder confirms it, since it touches every component.

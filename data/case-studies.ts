@@ -63,7 +63,116 @@ const omniRepo = "https://github.com/Mfoniso-Jackson/omniquantai-coralos";
 const omniCommit = "c38bb89e789a251d8db433c8b3c30f04060b1aa7";
 const omniFile = (path: string) => `${omniRepo}/blob/${omniCommit}/${path}`;
 
+const massRepo = "https://github.com/Mfoniso-Jackson/massifx";
+const massCommit = "169b949217a7354d50811b7edef17976d032236a";
+const massFile = (path: string) => `${massRepo}/blob/${massCommit}/${path}`;
+
 export const caseStudies: readonly CaseStudy[] = [
+  {
+    ventureSlug: "massifx",
+    title: "MassifX: strategy research and paper trading with risk approval kept separate",
+    summary:
+      "A quant workspace where strategies and agents can only propose trades. An independent risk engine approves or rejects every one, and execution is paper-only by design.",
+    source: { repositoryUrl: massRepo, commit: massCommit, date: "2026-07-21" },
+    overview: {
+      status: "completed",
+      paragraphs: [
+        "MassifX is a monorepo for crypto strategy research: a Next.js dashboard, a strategy SDK and plugin registry, a regime-detecting agent, an independent risk engine, a backtester, a paper trading simulator and a Postgres audit ledger.",
+        "It is an MVP. Real-money execution is intentionally disabled in this version, and the agent, strategies and backtests are research and demonstration tools, not trading advice."
+      ]
+    },
+    problem: {
+      status: "completed",
+      paragraphs: [
+        "Trading tools often go straight from a dashboard or notebook to automation, with no firm boundary between deciding on a trade, approving its risk and executing it. When those steps share code, a bad signal can become a bad order with nothing in between.",
+        "MassifX tests whether that boundary can be made structural: strategies and agents propose, a separate engine approves, and nothing executes without approval."
+      ]
+    },
+    hypothesis: {
+      status: "ongoing",
+      paragraphs: [
+        "If decision, risk approval and execution are separate components with a logged hand-off, strategy research can move faster without becoming riskier, because every proposal is checked and recorded the same way whoever wrote the strategy.",
+        "The architecture enforces this in code. Whether traders or funds value the discipline enough to adopt or pay for it has not yet been tested."
+      ]
+    },
+    architecture: {
+      status: "completed",
+      flow: ["Market data", "Regime detection", "Strategy plugin", "Risk engine", "Paper execution", "Audit ledger"],
+      points: [
+        "A data layer abstracts market data, with a Binance-compatible adapter for public market data and a demo provider.",
+        "The agent classifies the market regime, picks a registered strategy plugin and emits a structured, explained decision.",
+        "The risk engine evaluates that decision independently and can cap the position size.",
+        "Paper trading simulates execution only when risk approves. Decisions, trades and backtest runs are written to Postgres, with an in-memory fallback that is labelled as such.",
+        "Since July 2026, backtests, signals, risk checks and paper orders route through OmniQuantAI's private API when it is configured, falling back to the local engine otherwise."
+      ]
+    },
+    implementation: {
+      status: "completed",
+      points: [
+        "Risk rules: at most 1% of the portfolio at risk per trade, a 3% daily drawdown stop, at most four open positions, a volatility ceiling, and a required stop-loss. Any failed rule rejects the trade and records the reason.",
+        "The agent is rule-based, not a language model: it calls a regime high-volatility, breakout, trending or mean-reverting from volatility, a 24-candle range and a 24-candle move, then maps the regime to a strategy. Every decision carries a written explanation.",
+        "Four built-in strategies (trend following, mean reversion, breakout, volatility regime) are SDK plugins with manifests, parameter schemas and risk disclosures. Third-party strategies use the same contract and cannot execute trades themselves.",
+        "The backtester walks forward through candles, asks the strategy for a decision at each step, runs it through the same risk engine, and reports return, maximum drawdown, Sharpe ratio, win rate, trades and the equity curve.",
+        "A single client module is the only path to OmniQuantAI, with typed errors so each route can fall back to local logic."
+      ]
+    },
+    experiments: {
+      status: "ongoing",
+      paragraphs: [
+        "There are no performance results, and the case study claims none. The repository has 16 tests across four files, covering strategy decisions, risk rejection, a backtest run, plugin validation and the OmniQuantAI client, and all 16 pass.",
+        "The backtester is not yet fit for performance claims. It models no trading fees or slippage, fills at the close of the candle that produced the signal, annualises the Sharpe ratio as if candles were daily whatever their size, and holds daily profit at zero, so the drawdown stop never fires in a backtest. The demo runs it on generated price data, not market history."
+      ]
+    },
+    results: {
+      status: "completed",
+      points: [
+        "A working dashboard with demo sign-in, paper portfolio, agent decisions, backtests and a strategy marketplace with per-portfolio activation.",
+        "The decide, approve, execute boundary holds in code: neither strategies nor agents can place a trade.",
+        "A Postgres-backed audit ledger records agent decisions, paper trades and backtest runs.",
+        "The quant workflow now runs through OmniQuantAI, in line with OmniQuantAI's stated plan for MassifX to be the customer-facing product on that infrastructure."
+      ]
+    },
+    lessons: {
+      status: "completed",
+      points: [
+        "Separating approval from decision is cheap to build early and hard to retrofit. Here it shaped the SDK contract itself.",
+        "Calling a rule-based selector an AI agent oversells it. The explanation it writes is useful; the intelligence is in the regime rules, and those are simple.",
+        "A backtester that runs is not a backtester that can be trusted. Costs, fill timing and annualisation have to be right before any number leaves the demo.",
+        "Moving the engine behind OmniQuantAI's API, with local fallback, let the two products share one quant core without breaking the demo."
+      ]
+    },
+    repository: {
+      status: "completed",
+      paragraphs: ["The code is public. These files are the clearest entry points, linked at the commit this case study was checked against."],
+      links: [
+        { label: "Repository", href: massRepo },
+        { label: "Risk engine", href: massFile("packages/core/src/risk.ts") },
+        { label: "Backtester", href: massFile("packages/core/src/backtest.ts") },
+        { label: "Agent and regime detection", href: massFile("packages/agents/src/index.ts") },
+        { label: "OmniQuantAI client", href: massFile("apps/web/lib/omniquant_client/index.ts") },
+        { label: "Architecture", href: massFile("ARCHITECTURE.md") }
+      ]
+    },
+    demonstration: {
+      status: "ongoing",
+      paragraphs: [
+        "There is no public deployment. The dashboard runs locally with Docker Compose and a seeded demo account, as described in the README."
+      ],
+      links: [
+        { label: "Local setup and demo account", href: massFile("README.md"), note: "Install, migrate, seed and sign in to the demo dashboard." }
+      ]
+    },
+    roadmap: {
+      status: "proposed",
+      points: [
+        "Next milestone: a validated paper-trading workflow with clearer risk controls, more test coverage and demo artefacts.",
+        "Make the backtester trustworthy: fees, slippage, next-candle fills, correct annualisation and real historical data.",
+        "Persistent user accounts, exchange sandbox integrations, and audit logs for every risk rejection.",
+        "A strategy review workflow with signed plugin bundles before third-party strategies are accepted.",
+        "Any live execution stays out of scope until explicit environment gates, key management, audit and compliance review are in place."
+      ]
+    }
+  },
   {
     ventureSlug: "omniquantai",
     title: "OmniQuantAI: a market where AI agents buy, verify and pay for financial research",
