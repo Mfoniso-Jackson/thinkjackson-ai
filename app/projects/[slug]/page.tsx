@@ -10,6 +10,7 @@ import { SalesCtaGroup } from "@/components/sales-cta";
 import { RelatedNodes } from "@/components/related-nodes";
 import { RelatedNodesGraph } from "@/components/related-nodes-graph";
 import { SessionTrail } from "@/components/session-trail";
+import { getCaseStudy } from "@/data/case-studies";
 import { capitalObjectiveLabels, publicVentures } from "@/data/ventures";
 import { secondDegreeRefs } from "@/lib/graph/registry";
 import { resolveNode } from "@/lib/graph/resolve";
@@ -57,6 +58,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
     .map((ref) => resolveNode(ref))
     .filter((node) => node !== undefined);
   const evidence = verifiedEvidence(venture);
+  const caseStudy = getCaseStudy(venture.slug);
 
   return (
     <>
@@ -84,6 +86,11 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                 <Button href={`/contact?intent=investor&venture=${venture.slug}&sourcePage=/projects/${venture.slug}&campaign=${venture.slug}-hero-materials`}>
                   Request materials
                 </Button>
+                {caseStudy ? (
+                  <Button href={`/projects/${venture.slug}/case-study`} variant="secondary">
+                    Read the case study
+                  </Button>
+                ) : null}
                 <Button href={`/projects/${venture.slug}/deck`} variant="secondary">
                   View pitch deck
                 </Button>

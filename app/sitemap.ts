@@ -3,6 +3,7 @@ import { ideas, transIntelligence } from "@/data/ideas";
 import { people } from "@/data/people";
 import { publicVentures } from "@/data/ventures";
 import { writingPosts } from "@/lib/writing";
+import { caseStudies } from "@/data/case-studies";
 import { listDiscoveredNodes, listEntities, listPublishedNodesByType } from "@/lib/kg-store";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -48,6 +49,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
     ...questions.map((question) => `/questions/${question.slug}`),
     ...predictions.map((prediction) => `/predictions/${prediction.slug}`),
+    ...caseStudies.map((study) => `/projects/${study.ventureSlug}/case-study`),
     ...entities.map((entity) => `/entities/${entity.slug}`),
     ...discoveries.map((node) => `/discoveries/${node.slug}`)
   ];
