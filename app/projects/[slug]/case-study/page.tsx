@@ -54,6 +54,7 @@ function StatusBadge({ status }: { status: CaseStudyStatus }) {
 }
 
 function LinkList({ links }: { links: readonly CaseStudyLink[] }) {
+  if (links.length === 0) return null;
   return (
     <ul className="mt-5 grid gap-3 sm:grid-cols-2">
       {links.map((link) => (
@@ -126,7 +127,9 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
     dateModified: study.source.date,
     url: `https://thinkjackson.com/projects/${slug}/case-study`,
     author: { "@id": "https://thinkjackson.com/#person" },
-    about: { "@type": "SoftwareSourceCode", name: venture.name, codeRepository: study.source.repositoryUrl }
+    about: study.source.repositoryUrl
+      ? { "@type": "SoftwareSourceCode", name: venture.name, codeRepository: study.source.repositoryUrl }
+      : { "@type": "SoftwareApplication", name: venture.name }
   };
 
   return (
@@ -145,10 +148,16 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
               <h1 className="mt-6 text-balance text-4xl font-semibold tracking-tight text-white sm:text-5xl">{study.title}</h1>
               <p className="mt-7 max-w-3xl text-lg leading-8 text-steel">{study.summary}</p>
               <p className="mt-6 font-mono text-xs leading-6 text-steel">
-                Checked against the public repository at commit{" "}
-                <Link href={`${study.source.repositoryUrl}/tree/${study.source.commit}`} className="text-signal hover:text-white">
-                  {study.source.commit.slice(0, 7)}
-                </Link>
+                {study.source.repositoryUrl ? (
+                  <>
+                    Checked against the public repository at commit{" "}
+                    <Link href={`${study.source.repositoryUrl}/tree/${study.source.commit}`} className="text-signal hover:text-white">
+                      {study.source.commit.slice(0, 7)}
+                    </Link>
+                  </>
+                ) : (
+                  <>Checked against the private repository at commit {study.source.commit.slice(0, 7)}</>
+                )}
                 , {formatDate(study.source.date)}. Each section is marked completed, ongoing or proposed.
               </p>
             </div>

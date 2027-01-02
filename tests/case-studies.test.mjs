@@ -28,7 +28,7 @@ test("every case study belongs to a venture that exists", () => {
 });
 
 test("links into the project's repository are pinned to the checked commit", () => {
-  for (const study of caseStudies) {
+  for (const study of caseStudies.filter((item) => item.source.repositoryUrl)) {
     const fileLinks = [...study.repository.links, ...study.demonstration.links]
       .map((link) => link.href)
       .filter((href) => href.startsWith(`${study.source.repositoryUrl}/blob/`));
@@ -36,5 +36,12 @@ test("links into the project's repository are pinned to the checked commit", () 
     for (const href of fileLinks) {
       assert.ok(href.includes(`/blob/${study.source.commit}/`), href);
     }
+  }
+});
+
+test("private case studies link to no code", () => {
+  for (const study of caseStudies.filter((item) => !item.source.repositoryUrl)) {
+    const hrefs = [...study.repository.links, ...study.demonstration.links].map((link) => link.href);
+    assert.ok(hrefs.every((href) => !href.includes("github.com")), study.ventureSlug);
   }
 });

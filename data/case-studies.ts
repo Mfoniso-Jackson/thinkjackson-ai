@@ -9,6 +9,9 @@
  *
  * Write only what the project's repository shows. Record the commit the case
  * study was checked against, and update it when the content is refreshed.
+ *
+ * A private repository has no repositoryUrl and no code links: describe what
+ * the product does and guarantees, not its internals.
  */
 
 export type CaseStudyStatus = "completed" | "ongoing" | "proposed";
@@ -25,7 +28,8 @@ export type CaseStudy = {
   ventureSlug: string;
   title: string;
   summary: string;
-  source: { repositoryUrl: string; commit: string; date: string };
+  /** repositoryUrl is omitted when the code is private. */
+  source: { repositoryUrl?: string; commit: string; date: string };
   overview: CaseStudySection;
   problem: CaseStudySection;
   hypothesis: CaseStudySection;
@@ -80,6 +84,104 @@ const lgCommit = "5ad622197354635f1617cce5ee51cd0261e5fddf";
 const lgFile = (path: string) => `${lgRepo}/blob/${lgCommit}/${path}`;
 
 export const caseStudies: readonly CaseStudy[] = [
+  {
+    ventureSlug: "sentiniq",
+    title: "SentinIQ, now Signet: police-ready incident reports for retail security, with a person confirming every word",
+    summary:
+      "A mobile and web app that takes a security officer from incident to a neutral, police-ready report in minutes. AI drafts from the officer's own answers; nothing reaches the police or a client until a person has confirmed it.",
+    source: { commit: "51076b6b349522aa8f7abf41629431c87b8b89de", date: "2026-12-14" },
+    overview: {
+      status: "completed",
+      paragraphs: [
+        "SentinIQ was renamed Signet in November 2026. It is incident reporting for UK retail security: an officer records what happened through a guided interview, adds stolen items, suspect descriptions and evidence notes, and gets a neutral report ready for the police, exported as a PDF.",
+        "It is sold mainly through security companies, who also get per-site reports showing each client the work done on their site. The code is private, so this case study describes what the product does and guarantees rather than linking to it."
+      ]
+    },
+    problem: {
+      status: "completed",
+      paragraphs: [
+        "After a shop theft or an abusive customer, officers and store managers spend a long time writing reports, often hours later, when memory has faded. Reports vary in quality, police forms ask for information nobody gathered, and many incidents are never reported at all.",
+        "Security companies, meanwhile, struggle to prove to each client what their officers actually did."
+      ]
+    },
+    hypothesis: {
+      status: "ongoing",
+      paragraphs: [
+        "If an officer can finish a complete, police-ready report in under 15 minutes, more incidents get reported and security companies will pay for the proof of work it gives their clients.",
+        "The first phase has three pass marks: pilots converting to paying customers above 60%, a typical report taking under 15 minutes, and one security company partner with more than ten sites. None has been measured yet."
+      ]
+    },
+    architecture: {
+      status: "completed",
+      flow: ["Guided interview", "Structured incident", "AI draft", "Person reviews and approves", "PDF and police form", "Officer confirms submission"],
+      points: [
+        "A Flutter app for phones and the web, on Firebase for sign-in, data, evidence storage and notifications.",
+        "AI is used only to extract structure from the officer's answers and to draft a narrative. The AI key stays on the server and incident content is never logged.",
+        "Every police-report answer carries its own review state, and the report moves through draft, needs information, ready for review, approved and submitted.",
+        "Countries are configuration, not code: currency, emergency numbers, police reporting links and data region come from one market definition, so a new country is an entry rather than edits across screens."
+      ]
+    },
+    implementation: {
+      status: "completed",
+      points: [
+        "A person approves every report. A user cannot approve a draft they are not entitled to, or record someone else's submission as their own, even with a modified app: the server rules check it.",
+        "Unknown is never dressed up as fact. A field nobody filled in says so, instead of a plausible sentence like \"no witness details\" that reads as confirmed.",
+        "Opening the police website is never treated as submitting. A report counts as submitted only when the officer confirms it, and the police reference number is only ever exactly what they typed.",
+        "Automatically filling in police forms was assessed and deliberately not built: it would mean automating a shared national police platform whose structure the app does not control, and silent mis-filling is a dangerous failure for a legal document.",
+        "The product does not include facial recognition, AI vision, CCTV analysis or anything that tracks officers or identifies shoppers."
+      ]
+    },
+    experiments: {
+      status: "ongoing",
+      paragraphs: [
+        "The server functions have 69 tests, and all 69 pass. The app has a further 44 test files and server-rule tests that need the Flutter toolchain and a database emulator; those were not run for this case study.",
+        "The repository defines how pilots will be measured, including report time, drop-off and audit coverage, each with a stated method and denominator, and says plainly that no figure may be filled in before a pilot measures it. There are no pilot results yet."
+      ]
+    },
+    results: {
+      status: "completed",
+      points: [
+        "A working demo: guided interview, AI-drafted neutral report, PDF export, police report preparation and an admin dashboard, with 15 realistic seeded incidents.",
+        "An approval and submission trail that holds up even against a tampered app.",
+        "Multi-site features for security companies, such as per-site client reports and partner branding.",
+        "A design that can move to another country by configuration."
+      ]
+    },
+    lessons: {
+      status: "completed",
+      points: [
+        "A report that fills gaps with plausible sentences is worse than one that admits what is missing. Distinguishing \"not recorded\" from \"confirmed none\" changed the data model.",
+        "Treating a link click as a submission would have produced false records; only an explicit human confirmation counts.",
+        "Deciding not to build something, here automated police form filling, can be the most important engineering decision.",
+        "Selling through security companies rather than single stores shaped the product towards multi-site, multi-client features."
+      ]
+    },
+    repository: {
+      status: "completed",
+      paragraphs: [
+        "The repository is private. It is available to investors, pilot partners and technical collaborators on request, through the contact form."
+      ],
+      links: []
+    },
+    demonstration: {
+      status: "ongoing",
+      paragraphs: [
+        "There is no public demo. A guided demo with seeded incidents and demo accounts for an officer, a store manager and an admin is available on request."
+      ],
+      links: [
+        { label: "Request a demo", href: "/contact?intent=pilot-partner&sourcePage=/projects/sentiniq/case-study&campaign=sentiniq-demo", note: "For security companies and retailers interested in a pilot." }
+      ]
+    },
+    roadmap: {
+      status: "proposed",
+      points: [
+        "Run pilots with security companies and measure them against the three pass marks above.",
+        "Fix what pilots show before adding features.",
+        "Next product step after pilots: a daily occurrence book, so routine patrols and shifts are recorded as well as incidents.",
+        "Later: Ireland, then other markets, through the market configuration."
+      ]
+    }
+  },
   {
     ventureSlug: "gratifi",
     title: "GratiFi: tips and thank-you notes for service staff, with a private record anyone can verify",
